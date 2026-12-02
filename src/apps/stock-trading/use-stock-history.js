@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const zip = (keys, values) =>
+const zip = (/** @type {string[]} */ keys, /** @type {number[]} */ values) =>
   keys.reduce(
     (acc, key, i) => ({
       ...acc,
@@ -10,7 +10,7 @@ const zip = (keys, values) =>
   );
 
 export const useStockHistory = () => {
-  const [stockHistory, setStockHistory] = useState([]);
+  const [stockHistory, setStockHistory] = useState({});
 
   useEffect(() => {
     const loadStockHistory = async () => {
@@ -18,11 +18,15 @@ export const useStockHistory = () => {
         `${process.env.REACT_APP_API}/stock-trading/stock-history`,
       );
       const fullHistory = await response.json();
+      const series = fullHistory?.['Time Series (Daily)'];
+      if (!series) {
+        return;
+      }
 
-      const times = Object.keys(fullHistory['Time Series (30min)']);
-      const priceSnapshots = Object.values(
-        fullHistory['Time Series (30min)'],
-      ).map((snapshot) => snapshot['4. close']);
+      // Alpha Vantage lists the newest day first. The chart and the
+      // "current price" label expect oldest first.
+      const times = Object.keys(series).reverse();
+      const priceSnapshots = times.map((time) => series[time]['4. close']);
 
       setStockHistory(zip(times, priceSnapshots));
     };

@@ -1,7 +1,7 @@
 import React from 'react';
 import Plot from 'react-plotly.js';
 
-export const StockChart = ({ xValues, yValues }) => (
+export const StockChart = ({ xValues , yValues }) => (
   <Plot
     data={[
       {
@@ -12,7 +12,7 @@ export const StockChart = ({ xValues, yValues }) => (
         marker: { color: 'green' },
       },
     ]}
-    layout={{ autosize: true, title: 'Tesla Stock History' }}
+    layout={{ autosize: true, title: { text: 'Stock History' } }}
     useResizeHandler={true}
     style={{ width: '100%', height: '100%' }}
   />

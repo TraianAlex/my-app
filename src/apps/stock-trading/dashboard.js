@@ -9,10 +9,13 @@ export const DashboardStocks = () => {
   const [numberOfSharesValue, setNumberOfSharesValue] = useState(0);
   const [userInfo, setUserInfo] = useUserInfo();
   const { cashValue, sharesValue, numberOfSharesOwned } = userInfo || {};
+  /**
+   * @type {{ [s: string]: number; } | ArrayLike<number>}
+   */
   const stockHistory = useStockHistory();
   const prices = Object.values(stockHistory);
 
-  const processRequest = async (route) => {
+  const processRequest = async (/** @type {'buy' | 'sell'} */ route) => {
     if (numberOfSharesValue <= 0) {
       toast('No shares added');
       return;
@@ -28,7 +31,7 @@ export const DashboardStocks = () => {
     const updatedUserInfo = await response.json();
     if (response.ok) {
       setUserInfo(updatedUserInfo);
-      toast(`Successfully processed ${numberOfSharesValue} shares of TSLA`);
+      toast(`Successfully processed ${numberOfSharesValue} shares of ???`);
     } else {
       toast(updatedUserInfo.message);
     }
@@ -50,7 +53,7 @@ export const DashboardStocks = () => {
           />
           <div className="financial-info-section">
             <div className="info-item">
-              Current TSLA Share Price: ${prices[prices.length - 1]}
+              Current Share Price: ${prices[prices.length - 1]}
             </div>
             <div className="info-item">
               You currently own {numberOfSharesOwned} shares

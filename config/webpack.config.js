@@ -405,6 +405,16 @@ module.exports = function (webpackEnv) {
                     { helpers: true },
                   ],
                 ],
+                // preset-env skips these when browserslist already supports them,
+                // but webpack 4's parser (acorn) still cannot parse them.
+                // Same workaround as babel-preset-react-app for application code.
+                // https://github.com/facebook/create-react-app/issues/8445
+                plugins: [
+                  require.resolve('@babel/plugin-proposal-optional-chaining'),
+                  require.resolve(
+                    '@babel/plugin-proposal-nullish-coalescing-operator'
+                  ),
+                ],
                 cacheDirectory: true,
                 // See #6846 for context on why cacheCompression is disabled
                 cacheCompression: false,
