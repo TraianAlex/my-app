@@ -6,18 +6,37 @@ export const useRecipeSearchResults = (searchString) => {
   const [searchResults, setSearchResults] = useState([]);
 
   useEffect(() => {
-    setIsLoading(true);
-    const loadSearchResults = async () => {
-      const results = await fetcher(
-        `${process.env.REACT_APP_API}/meal-tracker/recipes?search=${searchString}`,
-      );
-      setSearchResults(results);
+    if (!searchString) {
       setIsLoading(false);
+      setSearchResults([]);
+      return;
+    }
+
+    let cancelled = false;
+    const loadSearchResults = async () => {
+      setIsLoading(true);
+      try {
+        const results = await fetcher(
+          `${process.env.REACT_APP_API}/meal-tracker/recipes?search=${encodeURIComponent(searchString)}`,
+        );
+        if (!cancelled) {
+          setSearchResults(Array.isArray(results) ? results : []);
+        }
+      } catch {
+        if (!cancelled) {
+          setSearchResults([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
+      }
     };
 
-    if (searchString) {
-      loadSearchResults();
-    }
+    loadSearchResults();
+    return () => {
+      cancelled = true;
+    };
   }, [searchString]);
 
   return { isLoading, searchResults };

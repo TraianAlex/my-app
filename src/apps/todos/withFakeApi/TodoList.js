@@ -4,8 +4,12 @@ import 'font-awesome/css/font-awesome.css';
 
 const TodoList = () => {
   const { getTodos, todos, loading, onUpdateTodo, deleteTodo } = useFakeApi();
-  // @ts-ignore
-  useEffect(getTodos, []);
+
+  useEffect(() => {
+    getTodos();
+    // Fetch once when the fake-API list mounts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <>

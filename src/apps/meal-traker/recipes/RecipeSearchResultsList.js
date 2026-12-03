@@ -2,11 +2,13 @@ import React from 'react';
 import { RecipeSearchResultsListItem } from './RecipeSearchResultsListItem';
 
 export const RecipeSearchResultsList = ({ ingredients, recipes }) => {
+  const recipeList = Array.isArray(recipes) ? recipes : [];
+
   return (
     <>
-      {recipes.map((recipe) => (
+      {recipeList.map((recipe) => (
         <RecipeSearchResultsListItem
-          key={recipe.id}
+          key={recipe._id || recipe.id}
           recipe={recipe}
           ingredients={ingredients}
         />
