@@ -35,7 +35,7 @@
     "@babel/core": "^7.28.3",
     "@babel/plugin-transform-optional-chaining": "^7.27.1",
     "@babel/preset-env": "^7.28.3",
-    "@svgr/webpack": "4.3.3",
+    "@svgr/webpack": "8.1.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",
