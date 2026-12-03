@@ -31,7 +31,7 @@ export const DashboardStocks = () => {
     const updatedUserInfo = await response.json();
     if (response.ok) {
       setUserInfo(updatedUserInfo);
-      toast(`Successfully processed ${numberOfSharesValue} shares of ???`);
+      toast(`Successfully processed ${numberOfSharesValue} shares`);
     } else {
       toast(updatedUserInfo.message);
     }

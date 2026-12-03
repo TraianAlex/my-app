@@ -86,9 +86,6 @@ export const Navigation = ({ toggleNav }) => {
               <NavDropdown.Item onClick={() => handleNavClick('/github-card')}>
                 Github Card
               </NavDropdown.Item>
-              <NavDropdown.Item onClick={() => handleNavClick('/google-sheet')}>
-                Google sheet
-              </NavDropdown.Item>
             </NavDropdown>
           </Nav>
         </Navbar.Collapse>

@@ -27,7 +27,6 @@ import { GitHubCard } from './apps/GitHubCard/GitHubCard';
 import { GithubSearch } from './apps/github-search/GithubSearch';
 import { SideNav } from './layout/SideNav';
 import { DashboardStocks } from 'apps/stock-trading/dashboard';
-import { GoogleSheet } from 'apps/google-sheet/GoogleSheet';
 
 const App = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -107,7 +106,6 @@ const App = () => {
             <Route path="/github-search" element={<GithubSearch />} />
             <Route path="/github-card" element={<GitHubCard />} />
             <Route path="/stocks" element={<DashboardStocks />} />
-            <Route path="/google-sheet" element={<GoogleSheet />} />
             <Route path="/cards" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
