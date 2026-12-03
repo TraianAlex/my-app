@@ -17,6 +17,22 @@ function getAdditionalModulePaths(options = {}) {
   // We need to explicitly check for null and undefined (and not a falsy value) because
   // TypeScript treats an empty string as `.`.
   if (baseUrl == null) {
+    // TypeScript 6+ replaces baseUrl with a paths wildcard. Keep `src` on the
+    // module path when jsconfig maps "*" to "./src/*".
+    const starPaths = options.paths && options.paths['*'];
+    if (Array.isArray(starPaths)) {
+      const mapsFromSrc = starPaths.some((pattern) => {
+        if (typeof pattern !== 'string' || !pattern.endsWith('/*')) {
+          return false;
+        }
+        const resolved = path.resolve(paths.appPath, pattern.slice(0, -2));
+        return path.relative(paths.appSrc, resolved) === '';
+      });
+      if (mapsFromSrc) {
+        return [paths.appSrc];
+      }
+    }
+
     // If there's no baseUrl set we respect NODE_PATH
     // Note that NODE_PATH is deprecated and will be removed
     // in the next major release of create-react-app.

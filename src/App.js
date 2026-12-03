@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { toast, ToastContainer } from 'react-toastify';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import './App.css';
 import { Navigation } from './layout/Navigation';
 import Cards from './apps/cards/App';
@@ -27,8 +28,6 @@ import { GithubSearch } from './apps/github-search/GithubSearch';
 import { SideNav } from './layout/SideNav';
 import { DashboardStocks } from 'apps/stock-trading/dashboard';
 import { GoogleSheet } from 'apps/google-sheet/GoogleSheet';
-
-toast.configure();
 
 const App = () => {
   const [isOpen, setIsOpen] = useState(false);

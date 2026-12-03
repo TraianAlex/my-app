@@ -2,7 +2,7 @@
 import React, { useRef, useState, useCallback, lazy, Suspense } from 'react';
 import './App.scss';
 import useComponentSize from '@rehooks/component-size';
-import uuid from 'uuid';
+import { v4 as uuid } from 'uuid';
 import { useLocalStorageState } from '../../common/utils/use-local-stotage';
 import { Card } from './Card';
 import { AddButton } from './AddButton';
@@ -43,7 +43,7 @@ const App = () => {
   const showDialog = useCallback(() => setIsAddOpen(true), []);
 
   const addCard = label => {
-    const id = uuid.v4();
+    const id = uuid();
 
     return setCards({
       ...cards,
