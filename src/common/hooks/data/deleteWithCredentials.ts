@@ -1,5 +1,7 @@
 import firebase from '../../firebase/firebase';
 
+import { secret } from '../../../env';
+
 export const deleteWithCredentials = async (url: string) => {
   const user = firebase.auth().currentUser;
 
@@ -8,7 +10,7 @@ export const deleteWithCredentials = async (url: string) => {
     return;
   }
 
-  return fetch(`${process.env.REACT_APP_API}${url}`, {
+  return fetch(`${secret('REACT_APP_API')}${url}`, {
     method: 'DELETE',
     headers: {
       AuthToken: await user.getIdToken(),

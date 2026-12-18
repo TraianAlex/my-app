@@ -2,6 +2,8 @@ import firebase from 'firebase/app';
 import 'firebase/analytics';
 import 'firebase/auth';
 
+import { secret } from '../../env';
+
 // const firebaseConfig = {
 //   apiKey: 'AIzaSyAkkGarawwPKDQ-tdc4zn-cYYcwmSz7LIs',
 //   authDomain: 'photo-sharing-9b2e3.firebaseapp.com',
@@ -13,10 +15,10 @@ import 'firebase/auth';
 // };
 
 const firebaseConfig = {
-  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
-  authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+  apiKey: secret('REACT_APP_FIREBASE_API_KEY'),
+  authDomain: secret('REACT_APP_FIREBASE_AUTH_DOMAIN'),
   projectId: 'members-only-e6ff7',
-  storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+  storageBucket: secret('REACT_APP_FIREBASE_STORAGE_BUCKET'),
   messagingSenderId: '817476358989',
   appId: '1:817476358989:web:c4b064208a711870205d04',
   measurementId: 'G-6DZQCQ5LGC',

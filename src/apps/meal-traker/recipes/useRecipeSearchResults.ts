@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import fetcher from 'common/utils/fetcher';
 import { Recipe } from 'common/types';
 
+import { secret } from '../../../env';
+
 export const useRecipeSearchResults = (searchString: string) => {
   const [isLoading, setIsLoading] = useState(false);
   const [searchResults, setSearchResults] = useState<Recipe[]>([]);
@@ -18,7 +20,7 @@ export const useRecipeSearchResults = (searchString: string) => {
       setIsLoading(true);
       try {
         const results = await fetcher(
-          `${process.env.REACT_APP_API}/meal-tracker/recipes?search=${encodeURIComponent(searchString)}`,
+          `${secret('REACT_APP_API')}/meal-tracker/recipes?search=${encodeURIComponent(searchString)}`,
         );
         if (!cancelled) {
           setSearchResults(Array.isArray(results) ? results : []);

@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback } from 'react';
 import firebase from '../../common/firebase/firebase';
 import { StockUserInfo } from '../../common/types';
 
+import { secret } from '../../env';
+
 export const useUserInfo = () => {
   const [userInfo, setUserInfo] = useState<StockUserInfo | null>(null);
   const [error, setError] = useState('');
@@ -14,7 +16,7 @@ export const useUserInfo = () => {
     }
 
     const response = await fetch(
-      `${process.env.REACT_APP_API}/stock-trading/user-info`,
+      `${secret('REACT_APP_API')}/stock-trading/user-info`,
       {
         headers: {
           AuthToken: await user.getIdToken(),

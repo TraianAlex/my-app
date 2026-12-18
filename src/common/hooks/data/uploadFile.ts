@@ -1,5 +1,7 @@
 import firebase from '../../firebase/firebase';
 
+import { secret } from '../../../env';
+
 export const uploadFile = async (
   url: string,
   formData: FormData,
@@ -11,7 +13,7 @@ export const uploadFile = async (
     return;
   }
 
-  const response = await fetch(`${process.env.REACT_APP_API}${url}`, {
+  const response = await fetch(`${secret('REACT_APP_API')}${url}`, {
     method: 'post',
     body: formData,
     headers: { AuthToken: await user.getIdToken() },

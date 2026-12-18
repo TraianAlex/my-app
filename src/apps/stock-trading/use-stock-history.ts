@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import firebase from '../../common/firebase/firebase';
 
+import { secret } from '../../env';
+
 const zip = (keys: string[], values: number[]) =>
   keys.reduce<Record<string, number>>(
     (acc, key, i) => ({
@@ -25,7 +27,7 @@ export const useStockHistory = (symbol) => {
     setIsLoading(true);
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API}/stock-trading/stock-history`,
+        `${secret('REACT_APP_API')}/stock-trading/stock-history`,
         {
           headers: {
             AuthToken: await user.getIdToken(),

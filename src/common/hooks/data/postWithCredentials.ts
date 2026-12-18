@@ -1,5 +1,7 @@
 import firebase from '../../firebase/firebase';
 
+import { secret } from '../../../env';
+
 export const postWithCredentials = async (url: string, bodyData?: unknown) => {
   const user = firebase.auth().currentUser;
 
@@ -9,7 +11,7 @@ export const postWithCredentials = async (url: string, bodyData?: unknown) => {
   }
 
   const response = await fetch(
-    `${process.env.REACT_APP_API}${url}`,
+    `${secret('REACT_APP_API')}${url}`,
     {
       method: 'post',
       body: JSON.stringify(bodyData),

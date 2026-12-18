@@ -6,6 +6,8 @@ import { useStockHistory } from './use-stock-history';
 import { useUserInfo } from './use-user-info';
 import './stock.scss';
 
+import { secret } from '../../env';
+
 const formatMoney = (value?: number) =>
   typeof value === 'number' && Number.isFinite(value)
     ? value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
@@ -86,7 +88,7 @@ export const DashboardStocks = () => {
     if (!headers) return;
 
     const response = await fetch(
-      `${process.env.REACT_APP_API}/stock-trading/stocks/${route}`,
+      `${secret('REACT_APP_API')}/stock-trading/stocks/${route}`,
       {
         method: 'post',
         body: JSON.stringify({ numberOfShares: numberOfSharesValue }),
@@ -115,7 +117,7 @@ export const DashboardStocks = () => {
     setIsSavingTicker(true);
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API}/stock-trading/symbol`,
+        `${secret('REACT_APP_API')}/stock-trading/symbol`,
         {
           method: 'post',
           body: JSON.stringify({ symbol: nextSymbol }),
@@ -149,7 +151,7 @@ export const DashboardStocks = () => {
     setIsRefreshing(true);
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API}/stock-trading/refresh`,
+        `${secret('REACT_APP_API')}/stock-trading/refresh`,
         {
           method: 'post',
           headers,

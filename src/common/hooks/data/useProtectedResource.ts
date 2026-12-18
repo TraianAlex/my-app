@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import firebase from '../../firebase/firebase';
 
+import { secret } from '../../../env';
+
 export const useProtectedResource = <T,>(url: string, defaultValue: T) => {
   const [data, setData] = useState<T>(defaultValue);
   const [isLoading, setIsLoading] = useState(true);
@@ -17,7 +19,7 @@ export const useProtectedResource = <T,>(url: string, defaultValue: T) => {
         return;
       }
 
-      const response = await fetch(`${process.env.REACT_APP_API}${url}`, {
+      const response = await fetch(`${secret('REACT_APP_API')}${url}`, {
         headers: {
           AuthToken: await user.getIdToken(),
         },

@@ -6,6 +6,8 @@ import { MealsList, useMeals } from '../meals';
 import { IngredientsList, useIngredients } from '../ingredients';
 import { useConfirmDelete } from 'common/components/ConfirmDelete';
 
+import { secret } from '../../../env';
+
 export const HomePage = () => {
   const confirmDelete = useConfirmDelete();
   const { meals, isLoading: isLoadingMeals, setMeals } = useMeals();
@@ -21,7 +23,7 @@ export const HomePage = () => {
       return;
     }
     const updatedMeals = await fetcher(
-      `${process.env.REACT_APP_API}/meal-tracker/meals/${id}`,
+      `${secret('REACT_APP_API')}/meal-tracker/meals/${id}`,
       { method: 'delete' },
     );
     setMeals(updatedMeals);
@@ -33,7 +35,7 @@ export const HomePage = () => {
       return;
     }
     const updatedIngredients = await fetcher(
-      `${process.env.REACT_APP_API}/meal-tracker/ingredients/${name}`,
+      `${secret('REACT_APP_API')}/meal-tracker/ingredients/${name}`,
       { method: 'delete' },
     );
     setIngredients(updatedIngredients);

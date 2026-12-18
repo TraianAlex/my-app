@@ -6,6 +6,8 @@ import { BackButton, Dropdown } from '../ui';
 import '../meal-tracker.scss';
 import './add-ingredient.scss';
 
+import { secret } from '../../../env';
+
 const unitOptions = ['pounds', 'cups', 'tablespoons', 'teaspoons', 'count'];
 
 export const AddIngredientPage = () => {
@@ -22,7 +24,7 @@ export const AddIngredientPage = () => {
       return;
     }
     const newIngredient = { name, amount, units };
-    await fetch(`${process.env.REACT_APP_API}/meal-tracker/ingredients`, {
+    await fetch(`${secret('REACT_APP_API')}/meal-tracker/ingredients`, {
       method: 'post',
       body: JSON.stringify(newIngredient),
       headers: {

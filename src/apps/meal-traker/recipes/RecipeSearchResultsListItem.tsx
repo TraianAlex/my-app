@@ -1,6 +1,8 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { secret } from '../../../env';
+
 export const RecipeSearchResultsListItem = ({ recipe, ingredients = [] }) => {
   const navigate = useNavigate();
   const { search } = useLocation();
@@ -15,7 +17,7 @@ export const RecipeSearchResultsListItem = ({ recipe, ingredients = [] }) => {
   );
 
   const addMealWithRecipe = async () => {
-    await fetch(`${process.env.REACT_APP_API}/meal-tracker/meals`, {
+    await fetch(`${secret('REACT_APP_API')}/meal-tracker/meals`, {
       method: 'post',
       body: JSON.stringify({ date: selectedDate, recipeId: recipe._id }),
       headers: { 'Content-Type': 'application/json' },

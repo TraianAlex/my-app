@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import fetcher from 'common/utils/fetcher';
 import { Meal } from 'common/types';
 
+import { secret } from '../../../env';
+
 export const useMeals = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [rawMeals, setRawMeals] = useState<Meal[]>([]);
@@ -9,7 +11,7 @@ export const useMeals = () => {
   const loadMeals = async () => {
     setIsLoading(true);
     const mealsResponse = await fetcher(
-      `${process.env.REACT_APP_API}/meal-tracker/meals`,
+      `${secret('REACT_APP_API')}/meal-tracker/meals`,
     );
     setRawMeals(mealsResponse);
     setIsLoading(false);

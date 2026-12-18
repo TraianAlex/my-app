@@ -12,6 +12,8 @@ import { SharedEmailsList } from './SharedEmailsList';
 import { useConfirmDelete } from '../../../common/components/ConfirmDelete';
 import '../photo-sharing.scss';
 
+import { secret } from '../../../env';
+
 export const PhotoDetailPage = () => {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -112,7 +114,7 @@ export const PhotoDetailPage = () => {
           </div>
         </header>
         <img
-          src={`${process.env.REACT_APP_API}/photo-sharing${photo.url}`}
+          src={`${secret('REACT_APP_API')}/photo-sharing${photo.url}`}
           className="photo-detail-image"
           alt={photo.title}
         />
