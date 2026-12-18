@@ -1,0 +1,38 @@
+.meal-tracker .add-ingredient-card {
+  .meal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0 0 0.85rem;
+    color: #5c5148;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  input,
+  select {
+    width: 100%;
+    margin: 0;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid #e4d9cc;
+    border-radius: 12px;
+    background: #fffaf5;
+    color: #2c241c;
+    font-family: 'Century Gothic', Futura, 'Segoe UI', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: text;
+
+    &:focus {
+      outline: none;
+      border-color: #ffa31a;
+      box-shadow: 0 0 0 3px rgba(255, 163, 26, 0.18);
+    }
+  }
+
+  select {
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,55 @@
+.meal-tracker .shopping-list-card {
+  .shopping-list-status {
+    margin: 0;
+    padding: 0.35rem 0.1rem 0.2rem;
+    color: #6d6258;
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .shopping-list-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shopping-list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid #efe7dc;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 18px rgba(72, 52, 32, 0.04);
+  }
+
+  .shopping-list-name {
+    color: #2c241c;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+
+  .shopping-list-amount {
+    flex: 0 0 auto;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: #eef7f0;
+    color: #2f6b3d;
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-align: right;
+  }
+}
+
+@media (max-width: 520px) {
+  .meal-tracker .shopping-list-card .shopping-list-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

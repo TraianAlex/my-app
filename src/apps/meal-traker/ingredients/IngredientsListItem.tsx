@@ -1,16 +1,22 @@
 import React from 'react';
-import { SmallX } from '../ui';
 
 export const IngredientsListItem = ({ ingredient, onDelete }) => {
   return (
-    <div className="d-flex p-3 list-item">
-      <h3>{ingredient.name}</h3>
-      <p>
-        {ingredient.amount} {ingredient.units}
-      </p>
-      <div className="d-flex align-items-center justify-content-center">
-        <SmallX onClick={() => onDelete(ingredient.name)} />
+    <article className="ingredient-row">
+      <div className="ingredient-info">
+        <p className="ingredient-name">{ingredient.name}</p>
+        <p className="ingredient-amount">
+          {ingredient.amount} {ingredient.units}
+        </p>
       </div>
-    </div>
+      <button
+        type="button"
+        className="ingredient-delete"
+        onClick={() => onDelete(ingredient.name)}
+        aria-label={`Delete ${ingredient.name}`}
+      >
+        <span className="fa fa-trash" aria-hidden="true" />
+      </button>
+    </article>
   );
 };

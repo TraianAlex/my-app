@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import fetcher from 'common/utils/fetcher';
 
 export const useShoppingList = () => {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [items, setItems] = useState([]);
 
   const loadShoppingList = useCallback(async () => {

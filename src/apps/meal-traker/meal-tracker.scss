@@ -2,6 +2,85 @@
   min-height: 80vh;
   color: rgb(53, 46, 46);
   font-size: calc(10px + 2vmin);
+
+  &.meal-tracker-home,
+  &.meal-tracker-page {
+    padding: clamp(1rem, 3vw, 1.75rem) 0.85rem 2rem;
+    background:
+      radial-gradient(circle at top left, rgba(255, 163, 26, 0.14), transparent 34%),
+      #f7f3ee;
+  }
+
+  .meal-page-card {
+    width: min(100%, 560px);
+    margin: 0 auto;
+    padding: clamp(1rem, 3vw, 1.4rem);
+    background: #fff;
+    border: 1px solid #e7e0d6;
+    border-radius: 24px;
+    box-shadow: 0 18px 40px rgba(72, 52, 32, 0.08);
+    text-align: left;
+    font-family: 'Century Gothic', Futura, 'Segoe UI', sans-serif;
+    color: #2c241c;
+  }
+
+  .meal-page-card h1 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: clamp(1.55rem, 4vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+  }
+
+  .meal-page-header {
+    margin: 0.85rem 0 1.1rem;
+    padding-bottom: 0.95rem;
+    border-bottom: 1px solid #efe7dc;
+  }
+
+  .meal-page-kicker {
+    margin: 0 0 0.2rem;
+    color: #3f7d4e;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .meal-page-copy {
+    margin: 0.45rem 0 0;
+    color: #6d6258;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .meal-back {
+    margin: 0;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    background: #f4efe8;
+    color: #5c5148;
+    font-family: 'Century Gothic', Futura, 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+
+    &:hover,
+    &:focus {
+      background: #efe4d6;
+      color: #2c241c;
+    }
+  }
+
+  .meal-page-submit {
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    font-family: 'Century Gothic', Futura, 'Segoe UI', sans-serif;
+  }
+
   h1 {
     border-bottom: 2px solid #ddd;
     margin: 0;
@@ -48,6 +127,18 @@
   
   .column {
       flex: 1;
+  }
+
+  .meals-column {
+    flex: 1 1 560px;
+    max-width: 680px;
+    padding: 0.35rem;
+  }
+
+  .ingredients-column {
+    flex: 1 1 340px;
+    max-width: 540px;
+    padding: 0.35rem;
   }
   
   .list-container {
@@ -98,5 +189,11 @@
     &:hover {
       background-color: #6e7462;
     }
+  }
+}
+
+@media (max-width: 520px) {
+  .meal-tracker .meal-page-card {
+    border-radius: 18px;
   }
 }

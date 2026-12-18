@@ -40,23 +40,23 @@ export const HomePage = () => {
   };
 
   return (
-    <div className="d-flex flex-column meal-tracker">
+    <div className="d-flex flex-column meal-tracker meal-tracker-home">
       <div className="d-flex flex-wrap justify-content-around">
-        <div className="column" style={{ flexBasis: '400px' }}>
+        <div className="column meals-column">
           <MealsList
             isLoading={isLoadingMeals}
             meals={meals}
             onDelete={onDeleteMeal}
           />
         </div>
-        <div className="column" style={{ flexBasis: '340px' }}>
+        <div className="column ingredients-column">
           <IngredientsList
             isLoading={isLoadingIngredients}
             ingredients={ingredients}
             onDelete={onDeleteIngredient}
           />
-          <Link to="/meal-tracker/shopping-list">
-            <button className="shopping-list-button list-container p-3 d-block w-100">
+          <Link className="shopping-list-link" to="/meal-tracker/shopping-list">
+            <button className="shopping-list-button" type="button">
               Generate Shopping List
             </button>
           </Link>
