@@ -1,26 +1,24 @@
 import React from 'react';
-import { Container } from 'react-bootstrap';
 import { FormGithub } from './FormGithub';
 import { CardList } from './CardList';
 import { useGitApi } from './useGitApi';
+import './github-card.scss';
 
 export const GitHubCard = () => {
   const [profiles, userName, setUsername, handleSubmit] = useGitApi();
 
   return (
-    <Container
-      className="d-flex flex-column pt-4"
-      style={{ minHeight: '80vh', fontSize: 'calc(10px + 2vmin)' }}
-    >
-      <div className="text-center my-3" style={{ fontSize: '1.5em' }}>
-        GitHub Cards
+    <div className="github-card-page">
+      <div className="github-card-shell">
+        <FormGithub
+          handleSubmit={handleSubmit}
+          setUsername={setUsername}
+          userName={userName}
+        />
+        <div className="github-card-results">
+          <CardList profiles={profiles} />
+        </div>
       </div>
-      <FormGithub
-        handleSubmit={handleSubmit}
-        setUsername={setUsername}
-        userName={userName}
-      />
-      <CardList profiles={profiles} />
-    </Container>
+    </div>
   );
 };
