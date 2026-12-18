@@ -27,6 +27,7 @@ import { GitHubCard } from './apps/GitHubCard/GitHubCard';
 import { GithubSearch } from './apps/github-search/GithubSearch';
 import { SideNav } from './layout/SideNav';
 import { DashboardStocks } from 'apps/stock-trading/dashboard';
+import { ConfirmDeleteProvider } from './common/components/ConfirmDelete';
 
 const App = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,94 +39,96 @@ const App = () => {
 
   return (
     <div className="App">
-      <DataProvider>
-        <BrowserRouter>
-          <Navigation toggleNav={toggleNav} />
-          <SideNav isOpen={isOpen} />
-          <ToastContainer />
-          <Routes>
-            <Route path="/" element={<Cards />} />
-            <Route path="/todo" element={<TodoApp />} />
-            <Route path="/results" element={<Results />} />
-            <Route path="/meal-tracker" element={<MealTracker />} />
-            <Route
-              path="/meal-tracker/add-ingredient"
-              element={<AddIngredientPage />}
-            />
-            <Route
-              path="/meal-tracker/recipes"
-              element={<RecipeSearchPage />}
-            />
-            <Route
-              path="/meal-tracker/shopping-list"
-              element={<ShoppingListPage />}
-            />
-            <Route path="/sign-in" element={<SignInPage />} />
-            <Route path="/sign-up" element={<SignUpPage />} />
-            <Route
-              path="/members-only"
-              element={
-                <PrivateRoute>
-                  <GroupsListPage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/members-only/groups/:id"
-              element={
-                <PrivateRoute>
-                  <GroupPage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/photo-sharing"
-              element={
-                <PrivateRoute>
-                  <BrowsePhotosPage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/photo-sharing/upload-photo"
-              element={
-                <PrivateRoute>
-                  <UploadPhotoPage />
-                </PrivateRoute>
-              }
-            />
-            <Route
-              path="/photo-sharing/photos/:id"
-              element={
-                <PrivateRoute>
-                  <PhotoDetailPage />
-                </PrivateRoute>
-              }
-            />
-            <Route path="/x-o" element={<GameXO />} />
-            <Route path="/star-match" element={<StarMatch />} />
-            <Route path="/github-search" element={<GithubSearch />} />
-            <Route path="/github-card" element={<GitHubCard />} />
-            <Route
-              path="/stocks"
-              element={
-                <PrivateRoute>
-                  <DashboardStocks />
-                </PrivateRoute>
-              }
-            />
-            <Route path="/cards" element={<Navigate to="/" replace />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </BrowserRouter>
-        <footer
-          className="d-flex align-items-center justify-content-center bg-dark text-white"
-          style={{ minHeight: '14.6vh' }}
-        >
-          © Copyright {new Date().getFullYear()} Traian Alexandru - All Rights
-          Reserved
-        </footer>
-      </DataProvider>
+      <ConfirmDeleteProvider>
+        <DataProvider>
+          <BrowserRouter>
+            <Navigation toggleNav={toggleNav} />
+            <SideNav isOpen={isOpen} />
+            <ToastContainer />
+            <Routes>
+              <Route path="/" element={<Cards />} />
+              <Route path="/todo" element={<TodoApp />} />
+              <Route path="/results" element={<Results />} />
+              <Route path="/meal-tracker" element={<MealTracker />} />
+              <Route
+                path="/meal-tracker/add-ingredient"
+                element={<AddIngredientPage />}
+              />
+              <Route
+                path="/meal-tracker/recipes"
+                element={<RecipeSearchPage />}
+              />
+              <Route
+                path="/meal-tracker/shopping-list"
+                element={<ShoppingListPage />}
+              />
+              <Route path="/sign-in" element={<SignInPage />} />
+              <Route path="/sign-up" element={<SignUpPage />} />
+              <Route
+                path="/members-only"
+                element={
+                  <PrivateRoute>
+                    <GroupsListPage />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/members-only/groups/:id"
+                element={
+                  <PrivateRoute>
+                    <GroupPage />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/photo-sharing"
+                element={
+                  <PrivateRoute>
+                    <BrowsePhotosPage />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/photo-sharing/upload-photo"
+                element={
+                  <PrivateRoute>
+                    <UploadPhotoPage />
+                  </PrivateRoute>
+                }
+              />
+              <Route
+                path="/photo-sharing/photos/:id"
+                element={
+                  <PrivateRoute>
+                    <PhotoDetailPage />
+                  </PrivateRoute>
+                }
+              />
+              <Route path="/x-o" element={<GameXO />} />
+              <Route path="/star-match" element={<StarMatch />} />
+              <Route path="/github-search" element={<GithubSearch />} />
+              <Route path="/github-card" element={<GitHubCard />} />
+              <Route
+                path="/stocks"
+                element={
+                  <PrivateRoute>
+                    <DashboardStocks />
+                  </PrivateRoute>
+                }
+              />
+              <Route path="/cards" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </BrowserRouter>
+          <footer
+            className="d-flex align-items-center justify-content-center bg-dark text-white"
+            style={{ minHeight: '14.6vh' }}
+          >
+            © Copyright {new Date().getFullYear()} Traian Alexandru - All Rights
+            Reserved
+          </footer>
+        </DataProvider>
+      </ConfirmDeleteProvider>
     </div>
   );
 };

@@ -1,8 +1,17 @@
 import React from 'react';
 import { useLocalStorage } from './useLocalStorage';
+import { useConfirmDelete } from '../../../common/components/ConfirmDelete';
 
 export const TodoItem = ({ todo, onSetCompleted, onUpdate }) => {
   const { deleteTodo } = useLocalStorage();
+  const confirmDelete = useConfirmDelete();
+
+  const handleDelete = async () => {
+    const confirmed = await confirmDelete('Delete this todo?');
+    if (confirmed) {
+      deleteTodo(todo.id);
+    }
+  };
 
   const lineThrough = (completed) =>
     completed ? { textDecoration: 'line-through' } : { textDecoration: 'none' };
@@ -26,7 +35,7 @@ export const TodoItem = ({ todo, onSetCompleted, onUpdate }) => {
         ></i>
         <i
           className="edit-todo pr-2 pl-2 fa fa-trash"
-          onClick={() => deleteTodo(todo.id)}
+          onClick={handleDelete}
           data-testid="delete-button"
         ></i>
       </span>

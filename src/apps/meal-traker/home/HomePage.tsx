@@ -4,8 +4,10 @@ import fetcher from 'common/utils/fetcher';
 import '../meal-tracker.scss';
 import { MealsList, useMeals } from '../meals';
 import { IngredientsList, useIngredients } from '../ingredients';
+import { useConfirmDelete } from 'common/components/ConfirmDelete';
 
 export const HomePage = () => {
+  const confirmDelete = useConfirmDelete();
   const { meals, isLoading: isLoadingMeals, setMeals } = useMeals();
   const {
     ingredients,
@@ -14,6 +16,10 @@ export const HomePage = () => {
   } = useIngredients();
 
   const onDeleteMeal = async (id) => {
+    const confirmed = await confirmDelete('Delete this planned meal?');
+    if (!confirmed) {
+      return;
+    }
     const updatedMeals = await fetcher(
       `${process.env.REACT_APP_API}/meal-tracker/meals/${id}`,
       { method: 'delete' },
@@ -22,6 +28,10 @@ export const HomePage = () => {
   };
 
   const onDeleteIngredient = async (name) => {
+    const confirmed = await confirmDelete(`Delete ingredient "${name}"?`);
+    if (!confirmed) {
+      return;
+    }
     const updatedIngredients = await fetcher(
       `${process.env.REACT_APP_API}/meal-tracker/ingredients/${name}`,
       { method: 'delete' },

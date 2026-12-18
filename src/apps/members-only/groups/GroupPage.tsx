@@ -8,6 +8,7 @@ import {
 } from '../../../common/hooks/data';
 import { MessagesList } from '../messages';
 import { RequestsList } from '../requests';
+import { useConfirmDelete } from '../../../common/components/ConfirmDelete';
 
 export const GroupPage = () => {
   const [messageValue, setMessageValue] = useState('');
@@ -16,6 +17,7 @@ export const GroupPage = () => {
   // @ts-ignore
   const { id } = useParams();
   const { user } = useUser();
+  const confirmDelete = useConfirmDelete();
   const {
     isLoading,
     error: groupError,
@@ -57,6 +59,10 @@ export const GroupPage = () => {
   };
 
   const rejectRequest = async (requestId) => {
+    const confirmed = await confirmDelete('Reject this join request?');
+    if (!confirmed) {
+      return;
+    }
     const response = await postWithCredentials(
       `/members-only/groups/${id}/requests/${requestId}/reject`,
     );

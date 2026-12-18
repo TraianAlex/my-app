@@ -7,6 +7,7 @@ import { useLocalStorageState } from '../../common/utils/use-local-stotage';
 import { Card } from './Card';
 import { AddButton } from './AddButton';
 import { Summary } from './Summary';
+import { useConfirmDelete } from '../../common/components/ConfirmDelete';
 
 const AddModal = lazy(() => import('./AddModal'));
 
@@ -15,6 +16,7 @@ const ModalLoader = () => (
 );
 
 const App = () => {
+  const confirmDelete = useConfirmDelete();
   const [cards, setCards] = useLocalStorageState('cards', {});
   const [dragCardInfo, setDragCardInfo] = useState(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -58,7 +60,11 @@ const App = () => {
     });
   };
 
-  const handleDelete = card => {
+  const handleDelete = async card => {
+    const confirmed = await confirmDelete('Delete this card?');
+    if (!confirmed) {
+      return;
+    }
     delete cards[card.id];
     setCards({ ...cards });
   };

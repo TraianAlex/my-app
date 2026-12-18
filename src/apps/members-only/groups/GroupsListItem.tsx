@@ -4,9 +4,11 @@ import {
   useProtectedResource,
   postWithCredentials,
 } from '../../../common/hooks/data';
+import { useConfirmDelete } from '../../../common/components/ConfirmDelete';
 
 export const GroupsListItem = ({ group }) => {
   const [hasRequest, setHasRequest] = useState(false);
+  const confirmDelete = useConfirmDelete();
   const { isLoading, data: requests } = useProtectedResource(
     `/members-only/groups/${group._id}/requests`,
     [],
@@ -23,6 +25,10 @@ export const GroupsListItem = ({ group }) => {
   };
 
   const cancelRequest = async () => {
+    const confirmed = await confirmDelete('Cancel this join request?');
+    if (!confirmed) {
+      return;
+    }
     await postWithCredentials(`/members-only/cancel/request`, {
       groupId: group._id,
     });

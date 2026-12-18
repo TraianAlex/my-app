@@ -1,9 +1,18 @@
 import React, { useEffect } from 'react';
 import { useFakeApi } from './useFakeApi';
+import { useConfirmDelete } from '../../../common/components/ConfirmDelete';
 import 'font-awesome/css/font-awesome.css';
 
 const TodoList = () => {
   const { getTodos, todos, loading, onUpdateTodo, deleteTodo } = useFakeApi();
+  const confirmDelete = useConfirmDelete();
+
+  const handleDelete = async (id) => {
+    const confirmed = await confirmDelete('Delete this todo?');
+    if (confirmed) {
+      deleteTodo(id);
+    }
+  };
 
   useEffect(() => {
     getTodos();
@@ -28,7 +37,7 @@ const TodoList = () => {
               ></i>
               <i
                 className="edit-todo pr-2 pl-2 fa fa-trash"
-                onClick={() => deleteTodo(todo.id)}
+                onClick={() => handleDelete(todo.id)}
               ></i>
             </span>
           </div>

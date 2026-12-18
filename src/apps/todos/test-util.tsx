@@ -2,9 +2,14 @@
 import React from 'react';
 import { render } from '@testing-library/react';
 import TodoLocalState from './useLocalStorage/TodoLocalState';
+import { ConfirmDeleteProvider } from '../../common/components/ConfirmDelete';
 
 const TodoLocalStateProvider = ({ children }) => {
-  return <TodoLocalState>{children}</TodoLocalState>;
+  return (
+    <ConfirmDeleteProvider>
+      <TodoLocalState>{children}</TodoLocalState>
+    </ConfirmDeleteProvider>
+  );
 };
 
 const contextRender = (ui) =>

@@ -9,6 +9,7 @@ import {
   deleteWithCredentials,
 } from '../../../common/hooks/data';
 import { SharedEmailsList } from './SharedEmailsList';
+import { useConfirmDelete } from '../../../common/components/ConfirmDelete';
 
 export const PhotoDetailPage = () => {
   const navigate = useNavigate();
@@ -28,6 +29,7 @@ export const PhotoDetailPage = () => {
     sharedWith: [],
   });
   const { user } = useUser();
+  const confirmDelete = useConfirmDelete();
   const userIsOwner = user?.uid === photo?.ownerId?.id;
 
   const shareWithEmail = async (email) => {
@@ -53,7 +55,10 @@ export const PhotoDetailPage = () => {
   };
 
   const deletePhoto = async () => {
-    if (!window.confirm('Delete this photo? This cannot be undone.')) {
+    const confirmed = await confirmDelete(
+      'Delete this photo? This cannot be undone.',
+    );
+    if (!confirmed) {
       return;
     }
     setIsDeleting(true);
