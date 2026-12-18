@@ -5,8 +5,8 @@ import { Link } from 'react-router-dom';
 export const SideNav = ({ isOpen }) => {
   return (
     <SideDiv
-      className={isOpen && 'is-open'}
-      aria-hidden={isOpen ? 'true' : 'false'}
+      className={isOpen ? 'is-open' : ''}
+      aria-hidden={!isOpen}
     >
       <Link to="/">Cards</Link>
       <Link to="/todo">Todo</Link>
@@ -24,16 +24,17 @@ export const SideNav = ({ isOpen }) => {
 
 const SideDiv = styled.nav`
   z-index: 1000;
-  position: absolute;
-  top: 0;
+  position: fixed;
+  top: 64px;
+  right: 0;
   bottom: 0;
-  right: -200px;
-  width: 200px;
+  width: min(220px, 82vw);
   background-color: #333;
+  transform: translateX(100%);
   transition: transform 0.3s ease-in-out;
 
   &.is-open {
-    transform: translateX(-200px);
+    transform: translateX(0);
   }
 
   > a {
