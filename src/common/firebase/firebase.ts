@@ -13,10 +13,10 @@ import 'firebase/auth';
 // };
 
 const firebaseConfig = {
-  apiKey: 'AIzaSyDmkgLPvRpkksTOqvIuOuG6GbdcK_SLgQU',
-  authDomain: 'members-only-e6ff7.firebaseapp.com',
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
   projectId: 'members-only-e6ff7',
-  storageBucket: 'members-only-e6ff7.appspot.com',
+  storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
   messagingSenderId: '817476358989',
   appId: '1:817476358989:web:c4b064208a711870205d04',
   measurementId: 'G-6DZQCQ5LGC',

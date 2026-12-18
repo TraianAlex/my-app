@@ -64,6 +64,9 @@ declare module 'react-plotly.js' {
 
 declare const process: {
   env: {
+    REACT_APP_FIREBASE_STORAGE_BUCKET: any;
+    REACT_APP_FIREBASE_AUTH_DOMAIN: any;
+    REACT_APP_FIREBASE_API_KEY: any;
     NODE_ENV: 'development' | 'production' | 'test';
     PUBLIC_URL: string;
     REACT_APP_API?: string;
