@@ -1,10 +1,9 @@
-// @ts-nocheck
 import React, { useRef, useState, useCallback, lazy, Suspense } from 'react';
 import './App.scss';
 import useComponentSize from '@rehooks/component-size';
 import { v4 as uuid } from 'uuid';
 import { useLocalStorageState } from '../../common/utils/use-local-stotage';
-import { Card } from './Card';
+import { BoardCard, Card } from './Card';
 import { AddButton } from './AddButton';
 import { Summary } from './Summary';
 import { useConfirmDelete } from '../../common/components/ConfirmDelete';
@@ -17,14 +16,20 @@ const ModalLoader = () => (
 
 const App = () => {
   const confirmDelete = useConfirmDelete();
-  const [cards, setCards] = useLocalStorageState('cards', {});
-  const [dragCardInfo, setDragCardInfo] = useState(null);
+  const [cards, setCards] = useLocalStorageState<Record<string, BoardCard>>(
+    'cards',
+    {},
+  );
+  const [dragCardInfo, setDragCardInfo] = useState<{
+    card: BoardCard;
+    dragOffset: { x: number; y: number };
+  } | null>(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
   const boardRef = useRef(null);
   const boardSize = useComponentSize(boardRef);
   const { height, width } = boardSize;
 
-  const updateCardsOnMouseMove = ev => {
+  const updateCardsOnMouseMove = (ev: React.MouseEvent<HTMLDivElement>) => {
     if (!dragCardInfo) {
       return;
     }
@@ -44,7 +49,7 @@ const App = () => {
 
   const showDialog = useCallback(() => setIsAddOpen(true), []);
 
-  const addCard = label => {
+  const addCard = (label: string) => {
     const id = uuid();
 
     return setCards({
@@ -60,7 +65,7 @@ const App = () => {
     });
   };
 
-  const handleDelete = async card => {
+  const handleDelete = async (card: BoardCard) => {
     const confirmed = await confirmDelete('Delete this card?');
     if (!confirmed) {
       return;
@@ -69,7 +74,7 @@ const App = () => {
     setCards({ ...cards });
   };
 
-  const cardEls = Object.values(cards).map(card => (
+  const cardEls = Object.values(cards).map((card) => (
     <Card
       card={card}
       key={card.id}

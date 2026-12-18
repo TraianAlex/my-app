@@ -1,11 +1,15 @@
-// @ts-nocheck
 import React, { useState, useMemo, memo } from 'react';
 import levenshtein from 'levenshtein';
 import './Summary.scss';
 import { CornerButton } from './CornerButton';
+import { BoardCard } from './Card';
+
+type SummaryProps = {
+  cards: Record<string, BoardCard>;
+};
 
 export const Summary = memo(
-  ({ cards }) => {
+  ({ cards }: SummaryProps) => {
     const [position, setPosition] = useState('top-right');
 
     const cardsArray = Object.values(cards);
@@ -13,8 +17,8 @@ export const Summary = memo(
 
     const distances = useMemo(() => {
       const distanceCals = { max: 0, min: 100000 };
-      cardsArray.forEach(currentCard => {
-        cardsArray.forEach(compareCard => {
+      cardsArray.forEach((currentCard) => {
+        cardsArray.forEach((compareCard) => {
           if (compareCard === currentCard) {
             return;
           }

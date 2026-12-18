@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 /*
  * @param {String} key The key to set in localStorage for this value
@@ -6,18 +6,19 @@ import { useEffect, useRef, useState } from 'react';
  * @param {{serialize: Function, deserialize: Function}} options The serialize and deserialize functions to use (defaults to JSON.stringify and JSON.parse respectively)
  */
 
-function useLocalStorageState(
-  key,
-  defaultValue = '',
+function useLocalStorageState<T>(
+  key: string,
+  defaultValue: T,
   {serialize = JSON.stringify, deserialize = JSON.parse} = {},
-) {
-  const [state, setState] = useState(() => {
+): [T, React.Dispatch<React.SetStateAction<T>>] {
+  const [state, setState] = useState<T>(() => {
     const valueInLocalStorage = window.localStorage.getItem(key)
     if (valueInLocalStorage) {
-      return deserialize(valueInLocalStorage)
+      return deserialize(valueInLocalStorage) as T
     }
-    // @ts-ignore
-    return typeof defaultValue === 'function' ? defaultValue() : defaultValue
+    return typeof defaultValue === 'function'
+      ? (defaultValue as () => T)()
+      : defaultValue
   })
 
   const prevKeyRef = useRef(key)

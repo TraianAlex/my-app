@@ -1,8 +1,11 @@
 import React, { memo } from 'react';
 import { Button } from 'react-bootstrap';
 
-// @ts-ignore
-export const AddButton = memo(({ onClick }) => {
+type AddButtonProps = {
+  onClick: () => void;
+};
+
+export const AddButton = memo(({ onClick }: AddButtonProps) => {
   return (
     <Button
       onClick={onClick}
