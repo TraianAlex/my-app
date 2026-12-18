@@ -6,6 +6,17 @@ import { useStockHistory } from './use-stock-history';
 import { useUserInfo } from './use-user-info';
 import './stock.scss';
 
+const formatMoney = (value?: number) =>
+  typeof value === 'number' && Number.isFinite(value)
+    ? value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
+    : '—';
+
+const formatChange = (value: number) =>
+  `${value > 0 ? '+' : ''}${value.toLocaleString('en-US', {
+    style: 'currency',
+    currency: 'USD',
+  })}`;
+
 export const DashboardStocks = () => {
   const [numberOfSharesValue, setNumberOfSharesValue] = useState(0);
   const [tickerInput, setTickerInput] = useState('');
@@ -18,10 +29,29 @@ export const DashboardStocks = () => {
   const symbol = userInfo?.symbol;
   const { stockHistory, loadStockHistory, error: historyError, isLoading } =
     useStockHistory(symbol);
-  /**
-   * @type {number[]}
-   */
-  const prices = Object.values(stockHistory);
+  const prices = Object.values(stockHistory).map((price) => Number(price));
+  const dates = Object.keys(stockHistory);
+  const lastPrice = prices.length ? prices[prices.length - 1] : undefined;
+  const previousPrice = prices.length > 1 ? prices[prices.length - 2] : undefined;
+  const currentPrice = userInfo?.currentSharePrice ?? lastPrice;
+  const priceChange =
+    typeof lastPrice === 'number' && typeof previousPrice === 'number'
+      ? lastPrice - previousPrice
+      : undefined;
+  const priceChangePct =
+    typeof priceChange === 'number' && previousPrice
+      ? (priceChange / previousPrice) * 100
+      : undefined;
+  const isPositive = (priceChange ?? 0) >= 0;
+  const chartPositive =
+    prices.length > 1 ? prices[prices.length - 1] >= prices[0] : isPositive;
+  const totalValue =
+    typeof cashValue === 'number' && typeof sharesValue === 'number'
+      ? cashValue + sharesValue
+      : undefined;
+  const orderValue =
+    typeof currentPrice === 'number' ? currentPrice * numberOfSharesValue : undefined;
+  const hasHistory = dates.length > 0;
 
   useEffect(() => {
     if (symbol) setTickerInput(symbol);
@@ -47,7 +77,7 @@ export const DashboardStocks = () => {
     };
   };
 
-  const processRequest = async (/** @type {'buy' | 'sell'} */ route) => {
+  const processRequest = async (route: 'buy' | 'sell') => {
     if (numberOfSharesValue <= 0) {
       toast('No shares added');
       return;
@@ -142,66 +172,137 @@ export const DashboardStocks = () => {
 
   return (
     <div className="stocks">
-      <h2 className="section-heading">Stock Trading App</h2>
-      <div className="centered-container ticker-controls">
-        <input
-          type="text"
-          value={tickerInput}
-          placeholder="Ticker (e.g. TSLA)"
-          className="d-block w-100 mb-2"
-          onChange={(e) => setTickerInput(e.target.value.toUpperCase())}
-        />
-        <div className="ticker-actions">
-          <button onClick={confirmTicker} disabled={isSavingTicker}>
-            {isSavingTicker ? 'Saving...' : 'Set ticker'}
-          </button>
-          <button onClick={refreshHistory} disabled={isRefreshing}>
-            {isRefreshing ? 'Refreshing...' : 'Refresh prices'}
-          </button>
-        </div>
-        <p className="ticker-hint">
-          Active ticker: <strong>{symbol || '...'}</strong>. Free Alpha Vantage
-          allows 25 requests/day and 5/minute; prices auto-refresh every 12
-          hours and stay cached between refreshes.
-        </p>
-      </div>
-      {Object.keys(stockHistory).length > 0 ? (
-        <div className="centered-container">
-          <StockChart
-            xValues={Object.keys(stockHistory)}
-            yValues={Object.values(stockHistory)}
-          />
-          <div className="financial-info-section">
-            <div className="info-item">
-              Current Share Price: ${prices[prices.length - 1]}
-            </div>
-            <div className="info-item">
-              You currently own {numberOfSharesOwned} shares
-            </div>
-            <div className="info-item">Cash Balance: ${cashValue}</div>
-            <div className="info-item">Portfolio Value: ${sharesValue}</div>
-            <div className="info-item">
-              Total Value: ${cashValue + sharesValue}
-            </div>
-            <input
-              type="number"
-              value={numberOfSharesValue}
-              className="d-block w-100 mb-3"
-              onChange={(e) => setNumberOfSharesValue(+e.target.value)}
-            />
+      <div className="stocks-shell">
+        <header className="stocks-hero">
+          <div>
+            <p className="stocks-kicker">Portfolio</p>
+            <h1>{userInfo ? formatMoney(totalValue) : 'Loading...'}</h1>
+            <p className="stocks-hero-copy">
+              Cash plus the market value of the shares you hold.
+            </p>
+          </div>
+          <dl className="stocks-metrics">
             <div>
-              <button className="buy-button" onClick={buyShares}>
+              <dt>Cash</dt>
+              <dd>{formatMoney(cashValue)}</dd>
+            </div>
+            <div>
+              <dt>Holdings</dt>
+              <dd>{formatMoney(sharesValue)}</dd>
+            </div>
+            <div>
+              <dt>Shares</dt>
+              <dd>{numberOfSharesOwned ?? '—'}</dd>
+            </div>
+          </dl>
+        </header>
+
+        <div className="stocks-grid">
+          <section className="stocks-quote">
+            <div className="stocks-quote-top">
+              <div>
+                <p className="stocks-kicker">Quote</p>
+                <h2>{symbol || '—'}</h2>
+              </div>
+              <div className="stocks-price-block">
+                <p className="stocks-price">{formatMoney(currentPrice)}</p>
+                {typeof priceChange === 'number' &&
+                typeof priceChangePct === 'number' ? (
+                  <p className={isPositive ? 'stocks-change up' : 'stocks-change down'}>
+                    {`${formatChange(priceChange)} (${priceChangePct > 0 ? '+' : ''}${priceChangePct.toFixed(2)}%)`}
+                  </p>
+                ) : (
+                  <p className="stocks-change">Waiting for the latest close</p>
+                )}
+              </div>
+            </div>
+
+            <form
+              className="stocks-ticker"
+              onSubmit={(event) => {
+                event.preventDefault();
+                confirmTicker();
+              }}
+            >
+              <label className="stocks-field">
+                <span>Ticker</span>
+                <input
+                  type="text"
+                  value={tickerInput}
+                  placeholder="TSLA"
+                  onChange={(e) => setTickerInput(e.target.value.toUpperCase())}
+                />
+              </label>
+              <button type="submit" disabled={isSavingTicker}>
+                {isSavingTicker ? 'Saving...' : 'Set ticker'}
+              </button>
+              <button
+                type="button"
+                className="stocks-secondary"
+                onClick={refreshHistory}
+                disabled={isRefreshing}
+              >
+                {isRefreshing ? 'Refreshing...' : 'Refresh prices'}
+              </button>
+            </form>
+            <p className="stocks-hint">
+              Prices refresh automatically every 12 hours and stay cached.
+              {userInfo?.historyUpdatedAt
+                ? ` Last update ${new Date(userInfo.historyUpdatedAt).toLocaleString(
+                    undefined,
+                    { dateStyle: 'medium', timeStyle: 'short' },
+                  )}.`
+                : ''}
+            </p>
+
+            <div className="stocks-chart">
+              {hasHistory ? (
+                <StockChart
+                  xValues={dates}
+                  yValues={prices}
+                  positive={chartPositive}
+                />
+              ) : (
+                <p className="stocks-empty">
+                  {!userInfo || isLoading
+                    ? 'Loading price history...'
+                    : 'No stock history yet. Set a ticker or refresh prices.'}
+                </p>
+              )}
+            </div>
+          </section>
+
+          <aside className="stocks-ticket">
+            <p className="stocks-kicker">Order</p>
+            <h2>Trade {symbol || 'shares'}</h2>
+            <p className="stocks-ticket-copy">
+              You currently own {numberOfSharesOwned ?? 0}{' '}
+              {numberOfSharesOwned === 1 ? 'share' : 'shares'}.
+            </p>
+            <label className="stocks-field">
+              <span>Quantity</span>
+              <input
+                type="number"
+                min="0"
+                value={numberOfSharesValue}
+                onChange={(e) => setNumberOfSharesValue(+e.target.value)}
+              />
+            </label>
+            <div className="stocks-order-row">
+              <span>Estimated value</span>
+              <strong>{formatMoney(orderValue)}</strong>
+            </div>
+            <div className="stocks-trade-actions">
+              <button className="buy-button" type="button" onClick={buyShares}>
                 Buy
               </button>
-              <button className="sell-button" onClick={sellShares}>
+              <button className="sell-button" type="button" onClick={sellShares}>
                 Sell
               </button>
             </div>
-          </div>
+          </aside>
         </div>
-      ) : (
-        <p>{isLoading ? 'Loading...' : 'No stock history yet. Set a ticker or refresh.'}</p>
-      )}
+      </div>
     </div>
   );
 };
