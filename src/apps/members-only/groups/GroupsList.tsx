@@ -5,15 +5,30 @@ export const GroupsList = ({
   groups,
   ListItemComponent,
   groupName,
+  kicker,
 }) => (
-  <div className="mt-3">
-    <h3 className="border border-dark border-top-0 border-right-0 border-left-0 pb-2">
-      {groupName}
-    </h3>
+  <section className="members-panel">
+    <header className="members-panel-header">
+      <div>
+        <p className="members-kicker">{kicker}</p>
+        <h2>{groupName}</h2>
+      </div>
+      {!isLoading && (
+        <p className="members-count">
+          {groups.length} {groups.length === 1 ? 'group' : 'groups'}
+        </p>
+      )}
+    </header>
     {isLoading ? (
-      <p>Loading...</p>
+      <p className="members-status">Loading groups...</p>
+    ) : groups.length === 0 ? (
+      <p className="members-empty">No groups here yet.</p>
     ) : (
-      groups.map((group) => <ListItemComponent key={group._id} group={group} />)
+      <div className="members-rows">
+        {groups.map((group) => (
+          <ListItemComponent key={group._id} group={group} />
+        ))}
+      </div>
     )}
-  </div>
+  </section>
 );

@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import '../members-only.scss';
 import { useUser } from '../../../common/auth';
@@ -36,27 +36,32 @@ export const GroupsListPage = () => {
   }, [error, navigate]);
 
   return (
-    <div
-      className="d-flex flex-column members-only"
-      style={{ minHeight: '75vh' }}
-    >
-      <div className="d-flex flex-wrap justify-content-around">
+    <div className="members-only members-home">
+      <div className="members-columns">
         <GroupsList
           groupName="My Groups"
+          kicker="Joined"
           isLoading={isLoading}
           groups={safeUserGroups}
           ListItemComponent={MyGroupsListItem}
         />
         <GroupsList
           groupName="Other Groups"
+          kicker="Discover"
           isLoading={isLoading}
           groups={notUserGroups}
           ListItemComponent={GroupsListItem}
         />
       </div>
-      <Link to="#" className="mt-3 mb-3">
-        <button onClick={() => setIsCreateOpen(true)}>Create New Group</button>
-      </Link>
+      <div className="members-create-wrap">
+        <button
+          type="button"
+          className="members-create"
+          onClick={() => setIsCreateOpen(true)}
+        >
+          Create New Group
+        </button>
+      </div>
       {isCreateOpen && (
         <Suspense fallback={'Loading...'}>
           <CreateGroupModal

@@ -42,18 +42,22 @@ export const GroupsListItem = ({ group }) => {
   }, [group._id, requests]);
 
   return (
-    <div className="d-flex align-items-center p-1 border border-top-0 border-right-0 border-left-0">
+    <article className="members-group-row">
       {isLoading ? (
-        <p>Loading...</p>
+        <p className="members-status">Loading...</p>
       ) : (
         <>
-          <div className="flex-grow-1 text-left">
+          <div>
             <h3>{group.name || 'Untitled group'}</h3>
-            <p>Owned by: {group.owner?.fullName || 'Unknown'}</p>
-            <p>{group.members?.length ?? 0} members</p>
+            <p className="members-group-meta">
+              Owned by {group.owner?.fullName || 'Unknown'} ·{' '}
+              {group.members?.length ?? 0}{' '}
+              {group.members?.length === 1 ? 'member' : 'members'}
+            </p>
           </div>
           <button
-            className="ml-3"
+            type="button"
+            className={hasRequest ? 'members-pending' : 'members-join'}
             onClick={requestToJoin}
             onDoubleClick={cancelRequest}
           >
@@ -61,6 +65,6 @@ export const GroupsListItem = ({ group }) => {
           </button>
         </>
       )}
-    </div>
+    </article>
   );
 };

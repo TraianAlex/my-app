@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { useUser } from '../../../common/auth';
 import {
@@ -9,6 +9,7 @@ import {
 import { MessagesList } from '../messages';
 import { RequestsList } from '../requests';
 import { useConfirmDelete } from '../../../common/components/ConfirmDelete';
+import '../members-only.scss';
 
 export const GroupPage = () => {
   const [messageValue, setMessageValue] = useState('');
@@ -79,41 +80,46 @@ export const GroupPage = () => {
   }, [groupError, navigate, error]);
 
   return (
-    <div
-      className="members-only justify-content-center m-auto w-50 pt-3 pb-3 text-left"
-      style={{ minHeight: '75vh' }}
-    >
-      {isLoading ? (
-        <p>Loading...</p>
-      ) : (
-        <>
-          <h3>{group?.name}</h3>
-          <p>Owned by: {group?.owner.fullName}</p>
-          <MessagesList messages={group.messages} />
-          <div className="new-message-form">
-            <input
-              type="text"
-              placeholder="Type your message here..."
-              value={messageValue}
-              onChange={(e) => setMessageValue(e.target.value)}
-            />
-            <button className="ml-2" onClick={postMessage}>
-              Submit
-            </button>
-          </div>
-          {group?.owner.id === user.uid ? (
-            <RequestsList
-              requests={group.requests}
-              onAccept={acceptRequest}
-              onReject={rejectRequest}
-            />
-          ) : null}
-        </>
-      )}
+    <div className="members-only members-group-page">
+      <div className="members-group-card">
+        <Link className="members-back" to="/members-only">
+          Back to groups
+        </Link>
+        {isLoading ? (
+          <p className="members-status">Loading group...</p>
+        ) : (
+          <>
+            <header className="members-group-header">
+              <div>
+                <p className="members-kicker">Group</p>
+                <h2>{group?.name}</h2>
+                <p className="members-owner">
+                  Owned by {group?.owner?.fullName || 'Unknown'}
+                </p>
+              </div>
+            </header>
+            <MessagesList messages={group.messages} />
+            <div className="new-message-form">
+              <input
+                type="text"
+                placeholder="Type your message here..."
+                value={messageValue}
+                onChange={(e) => setMessageValue(e.target.value)}
+              />
+              <button type="button" onClick={postMessage}>
+                Submit
+              </button>
+            </div>
+            {group?.owner?.id === user.uid ? (
+              <RequestsList
+                requests={group.requests}
+                onAccept={acceptRequest}
+                onReject={rejectRequest}
+              />
+            ) : null}
+          </>
+        )}
+      </div>
     </div>
   );
 };
-
-// l 79 - group?.group?.name
-// l 80 - group?.group?.ownerId.fullName
-// l 92 - group?.group?.ownerId.id === user.uid

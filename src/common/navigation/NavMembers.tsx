@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import firebase from '../firebase/firebase';
+import '../../apps/members-only/members-only.scss';
 
 export const NavMembers = ({ user }: { user: { email?: string | null } | null }) => {
   const navigate = useNavigate();
@@ -11,23 +12,21 @@ export const NavMembers = ({ user }: { user: { email?: string | null } | null })
   };
 
   return (
-    <nav
-      className={`members-only d-flex ${
-        user ? 'justify-content-between' : 'justify-content-center'
-      } pt-4 pb-1 border border-top-0 border-right-0 border-left-0`}
-    >
-      <Link to={user ? '/members-only' : '/sign-in'}>
-        <h3 className={`ml-2`}>My Groups</h3>
-      </Link>
-      <Link to={user ? '/photo-sharing' : '/sign-in'}>
-        <h3 className="ml-2">Photo Sharing</h3>
-      </Link>
+    <nav className="members-only members-nav">
+      <div className="members-nav-links">
+        <Link to={user ? '/members-only' : '/sign-in'}>My Groups</Link>
+        <Link to={user ? '/photo-sharing' : '/sign-in'}>Photo Sharing</Link>
+      </div>
       {user ? (
-        <div>
-          <button className="float-right mr-3" onClick={onClickSignOut}>
+        <div className="members-nav-user">
+          <p>{user.email}</p>
+          <button
+            type="button"
+            className="members-sign-out"
+            onClick={onClickSignOut}
+          >
             Sign Out
           </button>
-          <p className="float-right mr-3 mt-1">{user.email}</p>
         </div>
       ) : null}
     </nav>

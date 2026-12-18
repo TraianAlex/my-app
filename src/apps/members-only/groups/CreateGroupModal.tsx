@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import Modal from 'react-modal';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import styled from 'styled-components';
 import { postWithCredentials } from '../../../common/hooks/data/postWithCredentials';
 
 export const CreateGroupModal = ({ isOpen, onClose }) => {
@@ -25,59 +24,25 @@ export const CreateGroupModal = ({ isOpen, onClose }) => {
     <Modal
       isOpen={isOpen}
       onRequestClose={onClose}
-      style={{
-        content: {
-          top: '50%',
-          left: '50%',
-          right: 'auto',
-          bottom: 'auto',
-          marginRight: '-50%',
-          transform: 'translate(-50%, -50%)',
-          width: '410px',
-          height: '170px',
-        },
-      }}
-      contentLabel="Example Modal"
+      className="members-modal"
+      overlayClassName="members-modal-overlay"
+      contentLabel="Create Group"
     >
-      <h4>Create Group</h4>
-      <Input
+      <h2>Create Group</h2>
+      <input
         type="text"
         placeholder="Enter Name for Group"
         value={nameValue}
         onChange={(e) => setNameValue(e.target.value)}
       />
-      <Button onClick={createGroup} className="ml-2">
-        Create Group
-      </Button>
+      <div className="members-modal-actions">
+        <button type="button" className="members-modal-cancel" onClick={onClose}>
+          Cancel
+        </button>
+        <button type="button" onClick={createGroup}>
+          Create Group
+        </button>
+      </div>
     </Modal>
   );
 };
-
-const Input = styled.input`
-  border: 2px solid #ddd;
-  border-radius: 8px;
-  box-sizing: border-box;
-  cursor: pointer;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  font-size: 16px;
-  font-weight: bold;
-  outline: none;
-  padding: 16px;
-`;
-
-const Button = styled.button`
-  background-color: green;
-  border: none;
-  border-radius: 8px;
-  color: white;
-  cursor: pointer;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  font-size: 16px;
-  font-weight: bold;
-  outline: none;
-  padding: 16px;
-`;
