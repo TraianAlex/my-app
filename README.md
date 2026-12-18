@@ -1,6 +1,6 @@
 # my-app
 
-React frontend for several demos (members-only, photo sharing, stocks, etc.). API calls go to a Cloudflare Worker backend (`noisy-cell-af94`).
+React frontend for several demos (members-only, photo sharing, stocks, meal tracker). API calls go to a Cloudflare Worker backend (`noisy-cell-af94`).
 
 ## Quick setup
 
@@ -35,7 +35,7 @@ Seed users (optional) are created from the Worker repo with `npm run seed` while
 | Header | When |
 |--------|------|
 | `AuthToken: <Firebase ID token>` | Most members-only, photo-sharing, and stock routes |
-| (none) | Public routes such as listing all groups, Unsplash search, photo file URLs |
+| (none) | Public routes such as listing all groups, Unsplash search, photo file URLs, and meal-tracker |
 
 Helpers in `src/common/hooks/data/`:
 
@@ -99,6 +99,19 @@ Base URL = `process.env.REACT_APP_API`. Paths below are relative to that.
 | `POST` | `/stock-trading/stocks/buy` | Auth |
 | `POST` | `/stock-trading/stocks/sell` | Auth |
 
+### Meal tracker
+
+| Method | Path | Auth |
+|--------|------|------|
+| `GET` | `/meal-tracker/meals` | Public |
+| `POST` | `/meal-tracker/meals` | Public |
+| `DELETE` | `/meal-tracker/meals/:id` | Public |
+| `GET` | `/meal-tracker/ingredients` | Public |
+| `POST` | `/meal-tracker/ingredients` | Public |
+| `DELETE` | `/meal-tracker/ingredients/:name` | Public |
+| `GET` | `/meal-tracker/recipes?search=` | Public |
+| `GET` | `/meal-tracker/shopping-list` | Public |
+
 ## App routes (UI)
 
 | Path | Feature |
@@ -107,5 +120,6 @@ Base URL = `process.env.REACT_APP_API`. Paths below are relative to that.
 | `/members-only`, `/members-only/groups/:id` | Groups |
 | `/photo-sharing`, `/photo-sharing/upload-photo`, `/photo-sharing/photos/:id` | Photos |
 | `/stocks` | Stock trading (signed-in) |
+| `/meal-tracker`, `/meal-tracker/add-ingredient`, `/meal-tracker/recipes`, `/meal-tracker/shopping-list` | Meal tracker |
 
 Full Worker details (secrets, seed, cron) live in the Worker repo’s README—not in this public frontend repo.
