@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { useUser } from '.';
 import { NavMembers } from '../navigation';
 
-export const PrivateRoute = ({ children }) => {
+export const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
   const { isLoading, user } = useUser();
 
   if (isLoading) {

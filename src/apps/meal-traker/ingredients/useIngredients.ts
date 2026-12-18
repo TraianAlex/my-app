@@ -1,9 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import fetcher from 'common/utils/fetcher';
+import { Ingredient } from 'common/types';
 
 export const useIngredients = () => {
   const [isLoading, setIsLoading] = useState(true);
-  const [ingredients, setIngredients] = useState([]);
+  const [ingredients, setIngredients] = useState<Ingredient[]>([]);
 
   const loadIngredients = useCallback(async () => {
     setIsLoading(true);

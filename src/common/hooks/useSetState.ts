@@ -1,8 +1,8 @@
 import { useCallback, useState } from 'react';
 
-export const useSetState = (initialState) => {
+export const useSetState = <T extends object>(initialState: T) => {
   const [state, set] = useState(initialState);
-  const setState = useCallback((patch) => {
+  const setState = useCallback((patch: Partial<T> | ((prevState: T) => Partial<T>)) => {
     set((prevState) =>
       Object.assign(
         {},
@@ -12,5 +12,5 @@ export const useSetState = (initialState) => {
     );
   }, []);
 
-  return [state, setState];
+  return [state, setState] as const;
 };

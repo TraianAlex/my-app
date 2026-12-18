@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import fetcher from 'common/utils/fetcher';
+import { Recipe } from 'common/types';
 
-export const useRecipeSearchResults = (searchString) => {
+export const useRecipeSearchResults = (searchString: string) => {
   const [isLoading, setIsLoading] = useState(false);
-  const [searchResults, setSearchResults] = useState([]);
+  const [searchResults, setSearchResults] = useState<Recipe[]>([]);
 
   useEffect(() => {
     if (!searchString) {

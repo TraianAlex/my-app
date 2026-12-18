@@ -1,5 +1,17 @@
-export const validateAuth = (values) => {
-  let errors = {};
+type AuthValues = {
+  email?: string;
+  password?: string;
+  fullName?: string;
+};
+
+type AuthErrors = {
+  email?: string;
+  password?: string;
+  fullName?: string;
+};
+
+export const validateAuth = (values: AuthValues): AuthErrors => {
+  const errors: AuthErrors = {};
   if (!values.email) {
     errors.email = 'Required Email';
   } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.email)) {

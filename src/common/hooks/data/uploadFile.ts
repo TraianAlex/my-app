@@ -1,6 +1,6 @@
 import firebase from '../../firebase/firebase';
 
-export const uploadFile = async (url, formData) => {
+export const uploadFile = async (url: string, formData: FormData) => {
   const user = firebase.auth().currentUser;
 
   if (!user) {

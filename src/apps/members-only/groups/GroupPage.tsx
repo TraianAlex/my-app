@@ -22,7 +22,8 @@ export const GroupPage = () => {
     data: group,
     setData: setGroup,
   } = useProtectedResource(`/members-only/groups/${id}`, {
-    owner: {},
+    name: '',
+    owner: { id: '', fullName: '' },
     messages: [],
     requests: [],
   });

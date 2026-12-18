@@ -5,7 +5,7 @@ import { useFormValidation } from './useFormValidation';
 import { validateAuth } from './validateAuth';
 import { postWithCredentials } from '../hooks/data/postWithCredentials';
 
-const validateSignUp = (values) => {
+const validateSignUp = (values: { email: string; password: string; fullName?: string }) => {
   const errors = validateAuth(values);
   if (!values.fullName || !values.fullName.trim()) {
     errors.fullName = 'Required full name';

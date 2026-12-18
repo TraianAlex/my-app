@@ -12,7 +12,10 @@ export const DashboardStocks = () => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isSavingTicker, setIsSavingTicker] = useState(false);
   const [userInfo, setUserInfo, reloadUserInfo, userInfoError] = useUserInfo();
-  const { cashValue, sharesValue, numberOfSharesOwned, symbol } = userInfo || {};
+  const cashValue = userInfo?.cashValue;
+  const sharesValue = userInfo?.sharesValue;
+  const numberOfSharesOwned = userInfo?.numberOfSharesOwned;
+  const symbol = userInfo?.symbol;
   const { stockHistory, loadStockHistory, error: historyError, isLoading } =
     useStockHistory(symbol);
   /**

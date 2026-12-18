@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import firebase from '../../common/firebase/firebase';
+import { StockUserInfo } from '../../common/types';
 
 export const useUserInfo = () => {
-  const [userInfo, setUserInfo] = useState(null);
+  const [userInfo, setUserInfo] = useState<StockUserInfo | null>(null);
   const [error, setError] = useState('');
 
   const loadUserInfo = useCallback(async () => {
@@ -33,5 +34,5 @@ export const useUserInfo = () => {
     loadUserInfo();
   }, [loadUserInfo]);
 
-  return [userInfo, setUserInfo, loadUserInfo, error];
+  return [userInfo, setUserInfo, loadUserInfo, error] as const;
 };

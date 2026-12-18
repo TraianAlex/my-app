@@ -1,13 +1,16 @@
 import React from 'react';
 import { Navbar, Nav, NavDropdown } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
-// @ts-ignore
 import logo from '../logo.svg';
 
-export const Navigation = ({ toggleNav }) => {
+export const Navigation = ({
+  toggleNav,
+}: {
+  toggleNav: (event: React.MouseEvent) => void;
+}) => {
   const navigate = useNavigate();
 
-  const handleNavClick = (path) => {
+  const handleNavClick = (path: string) => {
     navigate(path);
   };
 

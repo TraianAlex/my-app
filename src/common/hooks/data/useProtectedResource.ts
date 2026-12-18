@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import firebase from '../../firebase/firebase';
 
-export const useProtectedResource = (url, defaultValue) => {
-  const [data, setData] = useState(defaultValue);
+export const useProtectedResource = <T,>(url: string, defaultValue: T) => {
+  const [data, setData] = useState<T>(defaultValue);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
 

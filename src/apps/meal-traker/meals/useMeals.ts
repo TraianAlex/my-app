@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import fetcher from 'common/utils/fetcher';
+import { Meal } from 'common/types';
 
 export const useMeals = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const [rawMeals, setRawMeals] = useState([]);
+  const [rawMeals, setRawMeals] = useState<Meal[]>([]);
 
   const loadMeals = async () => {
     setIsLoading(true);

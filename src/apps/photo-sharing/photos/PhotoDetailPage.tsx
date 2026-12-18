@@ -21,7 +21,12 @@ export const PhotoDetailPage = () => {
     isLoading,
     data: photo,
     setData: setPhoto,
-  } = useProtectedResource(`/photo-sharing/photos/${id}`, {});
+  } = useProtectedResource(`/photo-sharing/photos/${id}`, {
+    url: '',
+    title: '',
+    ownerId: { id: '' },
+    sharedWith: [],
+  });
   const { user } = useUser();
   const userIsOwner = user?.uid === photo?.ownerId?.id;
 

@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import firebase from '../../common/firebase/firebase';
 
-const zip = (/** @type {string[]} */ keys, /** @type {number[]} */ values) =>
-  keys.reduce(
+const zip = (keys: string[], values: number[]) =>
+  keys.reduce<Record<string, number>>(
     (acc, key, i) => ({
       ...acc,
       [key]: values[i],
@@ -11,7 +11,7 @@ const zip = (/** @type {string[]} */ keys, /** @type {number[]} */ values) =>
   );
 
 export const useStockHistory = (symbol) => {
-  const [stockHistory, setStockHistory] = useState({});
+  const [stockHistory, setStockHistory] = useState<Record<string, number>>({});
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 

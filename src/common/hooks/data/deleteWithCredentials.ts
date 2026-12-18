@@ -1,6 +1,6 @@
 import firebase from '../../firebase/firebase';
 
-export const deleteWithCredentials = async (url) => {
+export const deleteWithCredentials = async (url: string) => {
   const user = firebase.auth().currentUser;
 
   if (!user) {

@@ -1,6 +1,6 @@
 import firebase from '../../firebase/firebase';
 
-export const postWithCredentials = async (url, bodyData) => {
+export const postWithCredentials = async (url: string, bodyData?: unknown) => {
   const user = firebase.auth().currentUser;
 
   if (!user) {

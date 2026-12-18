@@ -1,8 +1,24 @@
 import { useEffect, useState } from 'react';
 
-export const useFormValidation = (initialState, validate, authUser) => {
+type FormValues = {
+  email: string;
+  password: string;
+  fullName?: string;
+};
+
+type FormErrors = {
+  email?: string;
+  password?: string;
+  fullName?: string;
+};
+
+export const useFormValidation = (
+  initialState: FormValues,
+  validate: (values: FormValues) => FormErrors,
+  authUser: () => void | Promise<void>,
+) => {
   const [values, setValues] = useState(initialState);
-  const [errors, setErrors] = useState({ email: '', password: '' });
+  const [errors, setErrors] = useState<FormErrors>({ email: '', password: '' });
   const [isSubmitting, setSubmitting] = useState(false);
 
   useEffect(() => {

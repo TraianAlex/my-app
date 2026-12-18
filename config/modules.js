@@ -131,10 +131,9 @@ function getModules() {
   // TypeScript project and set up the config
   // based on tsconfig.json
   if (hasTsConfig) {
-    const ts = require(resolve.sync('typescript', {
-      basedir: paths.appNodeModules,
-    }));
-    config = ts.readConfigFile(paths.appTsConfig, ts.sys.readFile).config;
+    // TypeScript 7 no longer exports readConfigFile from the main package.
+    // This tsconfig is plain JSON, so read it directly for webpack resolution.
+    config = JSON.parse(fs.readFileSync(paths.appTsConfig, 'utf8'));
     // Otherwise we'll check if there is jsconfig.json
     // for non TS projects.
   } else if (hasJsConfig) {

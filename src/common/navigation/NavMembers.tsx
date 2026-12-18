@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import firebase from '../firebase/firebase';
 
-export const NavMembers = ({ user }) => {
+export const NavMembers = ({ user }: { user: { email?: string | null } | null }) => {
   const navigate = useNavigate();
 
   const onClickSignOut = async () => {

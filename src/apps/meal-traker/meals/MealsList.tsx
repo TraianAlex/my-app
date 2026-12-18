@@ -2,7 +2,7 @@ import React from 'react';
 import { MealsListItem } from './MealsListItem';
 
 const next7Days = Array(7)
-  .fill()
+  .fill(undefined)
   .map((_, i) => {
     const date = new Date();
     date.setDate(date.getDate() + i);
