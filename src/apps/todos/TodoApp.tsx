@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Container } from 'react-bootstrap';
 import './todo-style.scss';
 import TodoLocalList from './useLocalStorage/TodoLocalList';
 import TodoLocalForm from './useLocalStorage/TodoLocalForm';
@@ -13,29 +12,47 @@ export const TodoApp = () => {
   const [toggle, setToggle] = useState(true);
 
   return (
-    <Container className="d-flex flex-column pt-5 todo-context">
-      <h3>Todo App with {toggle ? 'Local Storage' : 'Context and fakeAPI'}</h3>
-      <span
-        className="clearfix float-right font-weight-light text-black-50"
-        onClick={() => setToggle(!toggle)}
-      >
-        Toggle local storage or fake api
-      </span>
-      {toggle ? (
-        <TodoLocalState>
-          <TodoLocalForm isEdit={isEdit} setIsEdit={setIsEdit} />
-          <div className="mt-4">
+    <div className="todo-app">
+      <div className="todo-shell">
+        <header className="todo-header">
+          <div>
+            <p className="todo-kicker">Tasks</p>
+            <h1>
+              Todo App with {toggle ? 'Local Storage' : 'Context and fakeAPI'}
+            </h1>
+            <p className="todo-copy">
+              Add a task, mark it done, and keep the list in one place.
+            </p>
+          </div>
+          <div className="todo-mode" role="group" aria-label="Todo data source">
+            <button
+              type="button"
+              className={toggle ? 'is-active' : ''}
+              onClick={() => setToggle(true)}
+            >
+              Local storage
+            </button>
+            <button
+              type="button"
+              className={!toggle ? 'is-active' : ''}
+              onClick={() => setToggle(false)}
+            >
+              Fake API
+            </button>
+          </div>
+        </header>
+        {toggle ? (
+          <TodoLocalState>
+            <TodoLocalForm isEdit={isEdit} setIsEdit={setIsEdit} />
             <TodoLocalList setIsEdit={setIsEdit} />
-          </div>
-        </TodoLocalState>
-      ) : (
-        <TodoState>
-          <TodoForm />
-          <div className="mt-4">
+          </TodoLocalState>
+        ) : (
+          <TodoState>
+            <TodoForm />
             <TodoList />
-          </div>
-        </TodoState>
-      )}
-    </Container>
+          </TodoState>
+        )}
+      </div>
+    </div>
   );
 };

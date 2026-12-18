@@ -6,6 +6,9 @@ import 'font-awesome/css/font-awesome.css';
 const TodoList = () => {
   const { getTodos, todos, loading, onUpdateTodo, deleteTodo } = useFakeApi();
   const confirmDelete = useConfirmDelete();
+  const openCount = Array.isArray(todos)
+    ? todos.filter((todo) => !todo.completed).length
+    : 0;
 
   const handleDelete = async (id) => {
     const confirmed = await confirmDelete('Delete this todo?');
@@ -19,28 +22,53 @@ const TodoList = () => {
   }, []);
 
   return (
-    <>
+    <section className="todo-list">
+      <div className="todo-list-header">
+        <h2>Your list</h2>
+        {!loading && (
+          <p className="todo-count">
+            {openCount} open
+          </p>
+        )}
+      </div>
+      {loading && <p className="todo-empty">Loading tasks...</p>}
+      {!loading && todos && todos.length === 0 && (
+        <p className="todo-empty">Nothing here yet. Add the first task above.</p>
+      )}
       {!loading &&
         todos &&
         todos.map((todo) => (
           <div
             key={todo.id}
-            className="d-flex flex-row justify-content-between align-items-center mb-3 pt-2 pr-3 pb-0 pl-3 rounded todo-item"
+            className={`todo-item${todo.completed ? ' is-complete' : ''}`}
           >
-            <p>{todo.title}</p>
-            <span className="d-inline-flex">
-              <i
-                className="edit-todo pr-2 pl-2 fa fa-edit"
+            <span className={`todo-check${todo.completed ? ' is-done' : ''}`}>
+              {todo.completed ? (
+                <i className="fa fa-check" aria-hidden="true"></i>
+              ) : null}
+            </span>
+            <p className="todo-text">{todo.title}</p>
+            <span className="todo-actions">
+              <button
+                type="button"
+                className="todo-icon"
+                aria-label="Edit todo"
                 onClick={() => onUpdateTodo(todo)}
-              ></i>
-              <i
-                className="edit-todo pr-2 pl-2 fa fa-trash"
+              >
+                <i className="fa fa-pencil" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                className="todo-icon todo-icon-danger"
+                aria-label="Delete todo"
                 onClick={() => handleDelete(todo.id)}
-              ></i>
+              >
+                <i className="fa fa-trash" aria-hidden="true"></i>
+              </button>
             </span>
           </div>
         ))}
-    </>
+    </section>
   );
 };
 

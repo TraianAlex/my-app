@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, Button, Col, Form } from 'react-bootstrap';
 import { displayError } from '../../../common/utils/utils';
 import { useFakeApi } from './useFakeApi';
 
@@ -30,16 +29,10 @@ const TodoForm = () => {
 
   return (
     <>
-      <form
-        className="d-flex justify-content-center align-items-center mt-4"
-        onSubmit={onCreateTodo}
-      >
-        <Form.Group
-          as={Col}
-          controlId="text"
-          style={{ marginBottom: 0, paddingLeft: 0 }}
-        >
-          <Form.Control
+      <form className="todo-form" onSubmit={onCreateTodo}>
+        <label className="todo-field">
+          <span>{todo ? 'Edit task' : 'New task'}</span>
+          <input
             type="text"
             name="title"
             onChange={({ target }) => setTodoTitle(target.value)}
@@ -47,16 +40,12 @@ const TodoForm = () => {
             placeholder="Things you wanna do..."
             required
           />
-        </Form.Group>
-        <Button type="submit" variant="light" className="todo-item">
+        </label>
+        <button type="submit" className="todo-save">
           Save
-        </Button>
+        </button>
       </form>
-      {error && (
-        <Alert variant="danger" className="mt-2">
-          <Alert.Heading>{error}</Alert.Heading>
-        </Alert>
-      )}
+      {error && <p className="todo-error">{error}</p>}
     </>
   );
 };

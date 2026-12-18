@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, Button, Col, Form } from 'react-bootstrap';
 import { displayError, generateId } from '../../../common/utils/utils';
 import { useLocalStorage } from './useLocalStorage';
 
@@ -38,17 +37,14 @@ const TodoLocalForm = ({ isEdit, setIsEdit }) => {
 
   return (
     <>
-      <Form
-        className="d-flex justify-content-center align-items-center mt-4"
+      <form
+        className="todo-form"
         onSubmit={onCreateTodo}
         data-testid="todo-form"
       >
-        <Form.Group
-          as={Col}
-          controlId="text"
-          style={{ marginBottom: 0, paddingLeft: 0 }}
-        >
-          <Form.Control
+        <label className="todo-field">
+          <span>{isEdit ? 'Edit task' : 'New task'}</span>
+          <input
             type="text"
             name="title"
             data-testid="todo-input"
@@ -57,20 +53,15 @@ const TodoLocalForm = ({ isEdit, setIsEdit }) => {
             placeholder="Things you wanna do..."
             required
           />
-        </Form.Group>
-        <Button
-          type="submit"
-          role="submit"
-          variant="light"
-          className="todo-item rotate-center"
-        >
+        </label>
+        <button type="submit" role="submit" className="todo-save">
           Save
-        </Button>
-      </Form>
+        </button>
+      </form>
       {error && (
-        <Alert variant="danger" className="mt-2" data-testid="todo-error">
-          <Alert.Heading>{error}</Alert.Heading>
-        </Alert>
+        <p className="todo-error" data-testid="todo-error">
+          {error}
+        </p>
       )}
     </>
   );

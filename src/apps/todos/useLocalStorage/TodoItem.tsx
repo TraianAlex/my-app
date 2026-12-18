@@ -13,31 +13,45 @@ export const TodoItem = ({ todo, onSetCompleted, onUpdate }) => {
     }
   };
 
-  const lineThrough = (completed) =>
-    completed ? { textDecoration: 'line-through' } : { textDecoration: 'none' };
-
   return (
     <div
-      className="d-flex flex-row justify-content-between align-items-center mb-3 pt-2 pr-3 pb-2 pl-3 rounded todo-item"
+      className={`todo-item${todo.completed ? ' is-complete' : ''}`}
       data-testid="todo-item"
     >
+      <button
+        type="button"
+        className="todo-check"
+        aria-label={todo.completed ? 'Mark as open' : 'Mark as done'}
+        aria-pressed={Boolean(todo.completed)}
+        onClick={() => onSetCompleted(todo.id)}
+      >
+        {todo.completed ? <i className="fa fa-check" aria-hidden="true"></i> : null}
+      </button>
       <span
-        style={lineThrough(todo.completed)}
+        className="todo-text"
         onClick={() => onSetCompleted(todo.id)}
         data-testid="todo-text"
       >
         {todo.title}
       </span>
-      <span className="d-inline-flex">
-        <i
-          className="edit-todo pr-2 pl-2 fa fa-edit"
+      <span className="todo-actions">
+        <button
+          type="button"
+          className="todo-icon"
+          aria-label="Edit todo"
           onClick={() => onUpdate(todo.id)}
-        ></i>
-        <i
-          className="edit-todo pr-2 pl-2 fa fa-trash"
+        >
+          <i className="fa fa-pencil" aria-hidden="true"></i>
+        </button>
+        <button
+          type="button"
+          className="todo-icon todo-icon-danger"
+          aria-label="Delete todo"
           onClick={handleDelete}
           data-testid="delete-button"
-        ></i>
+        >
+          <i className="fa fa-trash" aria-hidden="true"></i>
+        </button>
       </span>
     </div>
   );
