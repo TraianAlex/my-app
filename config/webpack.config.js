@@ -485,6 +485,16 @@ module.exports = function (webpackEnv) {
                 'sass-loader',
               ),
             },
+            // Font files referenced from CSS must resolve to a URL string.
+            // css-loader 7 passes that value to `new URL(...)`; file-loader's
+            // ES module export becomes "[object Module]" and the icon font fails.
+            {
+              test: /\.(woff|woff2|eot|ttf|otf)$/i,
+              type: 'asset/resource',
+              generator: {
+                filename: 'static/media/[name].[hash:8][ext]',
+              },
+            },
             // "file" loader makes sure those assets get served by WebpackDevServer.
             // When you `import` an asset, you get its (virtual) filename.
             // In production, they would get copied to the `build` folder.
@@ -499,7 +509,12 @@ module.exports = function (webpackEnv) {
               // its runtime that would otherwise be processed through "file" loader.
               // Also exclude `html` and `json` extensions so they get processed
               // by webpacks internal loaders.
-              exclude: [/\.(js|mjs|cjs|jsx|ts|tsx)$/, /\.html$/, /\.json$/],
+              exclude: [
+                /\.(js|mjs|cjs|jsx|ts|tsx)$/,
+                /\.html$/,
+                /\.json$/,
+                /\.(woff|woff2|eot|ttf|otf)$/i,
+              ],
               options: {
                 name: 'static/media/[name].[hash:8].[ext]',
               },
