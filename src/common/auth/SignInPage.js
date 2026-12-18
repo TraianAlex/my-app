@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import firebase from '../firebase/firebase';
 import { useFormValidation } from './useFormValidation';
 import { validateAuth } from './validateAuth';
@@ -71,6 +71,9 @@ export const SignInPage = () => {
             Sign In
           </button>
         </form>
+        <p className="mt-3">
+          Need an account? <Link to="/sign-up">Sign up</Link>
+        </p>
       </div>
     </div>
   );

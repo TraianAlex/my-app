@@ -1,20 +1,37 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import firebase from '../../common/firebase/firebase';
 
 export const useUserInfo = () => {
   const [userInfo, setUserInfo] = useState(null);
+  const [error, setError] = useState('');
 
-  useEffect(() => {
-    const loadUserInfo = async () => {
-      const response = await fetch(
-        `${process.env.REACT_APP_API}/stock-trading/user-info`,
-      );
-      const userInfo = await response.json();
+  const loadUserInfo = useCallback(async () => {
+    const user = firebase.auth().currentUser;
+    if (!user) {
+      setUserInfo(null);
+      return;
+    }
 
-      setUserInfo(userInfo);
-    };
-
-    loadUserInfo();
+    const response = await fetch(
+      `${process.env.REACT_APP_API}/stock-trading/user-info`,
+      {
+        headers: {
+          AuthToken: await user.getIdToken(),
+        },
+      },
+    );
+    const body = await response.json();
+    if (response.ok) {
+      setUserInfo(body);
+      setError('');
+    } else {
+      setError(body.message || 'Could not load portfolio');
+    }
   }, []);
 
-  return [userInfo, setUserInfo];
+  useEffect(() => {
+    loadUserInfo();
+  }, [loadUserInfo]);
+
+  return [userInfo, setUserInfo, loadUserInfo, error];
 };

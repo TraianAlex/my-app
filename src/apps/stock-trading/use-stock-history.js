@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import firebase from '../../common/firebase/firebase';
 
 const zip = (/** @type {string[]} */ keys, /** @type {number[]} */ values) =>
   keys.reduce(
@@ -9,17 +10,37 @@ const zip = (/** @type {string[]} */ keys, /** @type {number[]} */ values) =>
     {},
   );
 
-export const useStockHistory = () => {
+export const useStockHistory = (symbol) => {
   const [stockHistory, setStockHistory] = useState({});
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
-    const loadStockHistory = async () => {
+  const loadStockHistory = useCallback(async () => {
+    const user = firebase.auth().currentUser;
+    if (!user || !symbol) {
+      setStockHistory({});
+      return;
+    }
+
+    setIsLoading(true);
+    try {
       const response = await fetch(
         `${process.env.REACT_APP_API}/stock-trading/stock-history`,
+        {
+          headers: {
+            AuthToken: await user.getIdToken(),
+          },
+        },
       );
       const fullHistory = await response.json();
+      if (!response.ok) {
+        setError(fullHistory.message || 'Could not load stock history');
+        return;
+      }
+
       const series = fullHistory?.['Time Series (Daily)'];
       if (!series) {
+        setError('Stock history is not loaded yet');
         return;
       }
 
@@ -29,12 +50,19 @@ export const useStockHistory = () => {
       const priceSnapshots = times.map((time) => series[time]['4. close']);
 
       setStockHistory(zip(times, priceSnapshots));
-    };
+      setError('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not load stock history');
+    } finally {
+      setIsLoading(false);
+    }
+  }, [symbol]);
 
+  useEffect(() => {
     loadStockHistory();
     const interval = setInterval(loadStockHistory, 300000);
     return () => clearInterval(interval);
-  }, []);
+  }, [loadStockHistory]);
 
-  return stockHistory;
+  return { stockHistory, loadStockHistory, error, isLoading };
 };

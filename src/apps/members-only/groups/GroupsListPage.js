@@ -19,11 +19,13 @@ export const GroupsListPage = () => {
     error,
     isLoading: isLoadingUserGroups,
     data: userGroups,
-  } = useProtectedResource(`/members-only/users/${user.uid}/groups`, []);
-  const isLoading = isLoadingAllGroups && isLoadingUserGroups;
+  } = useProtectedResource(`/members-only/users/${user?.uid}/groups`, []);
+  const isLoading = isLoadingAllGroups || isLoadingUserGroups;
+  const safeUserGroups = Array.isArray(userGroups) ? userGroups : [];
+  const safeAllGroups = Array.isArray(allGroups) ? allGroups : [];
 
-  const notUserGroups = allGroups.filter((group) =>
-    userGroups.every((userGroup) => userGroup._id !== group._id),
+  const notUserGroups = safeAllGroups.filter((group) =>
+    safeUserGroups.every((userGroup) => userGroup._id !== group._id),
   );
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export const GroupsListPage = () => {
         <GroupsList
           groupName="My Groups"
           isLoading={isLoading}
-          groups={userGroups}
+          groups={safeUserGroups}
           ListItemComponent={MyGroupsListItem}
         />
         <GroupsList

@@ -17,7 +17,7 @@ import { DataProvider } from './common/hooks/Providers/DataProvider';
 import { StarMatch } from './games/star-match/StarMatch';
 import { NotFoundPage } from './common/components/NotFoundPage';
 import { GroupPage, GroupsListPage } from './apps/members-only/groups';
-import { SignInPage } from './common/auth';
+import { SignInPage, SignUpPage } from './common/auth';
 import {
   BrowsePhotosPage,
   PhotoDetailPage,
@@ -61,6 +61,7 @@ const App = () => {
               element={<ShoppingListPage />}
             />
             <Route path="/sign-in" element={<SignInPage />} />
+            <Route path="/sign-up" element={<SignUpPage />} />
             <Route
               path="/members-only"
               element={
@@ -105,7 +106,14 @@ const App = () => {
             <Route path="/star-match" element={<StarMatch />} />
             <Route path="/github-search" element={<GithubSearch />} />
             <Route path="/github-card" element={<GitHubCard />} />
-            <Route path="/stocks" element={<DashboardStocks />} />
+            <Route
+              path="/stocks"
+              element={
+                <PrivateRoute>
+                  <DashboardStocks />
+                </PrivateRoute>
+              }
+            />
             <Route path="/cards" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

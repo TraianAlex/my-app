@@ -9,6 +9,7 @@ export const GroupsListItem = ({ group }) => {
   const [hasRequest, setHasRequest] = useState(false);
   const { isLoading, data: requests } = useProtectedResource(
     `/members-only/groups/${group._id}/requests`,
+    [],
   );
 
   const requestToJoin = async () => {
@@ -41,9 +42,9 @@ export const GroupsListItem = ({ group }) => {
       ) : (
         <>
           <div className="flex-grow-1 text-left">
-            <h3>{group.name}</h3>
-            <p>Owned by: {group.owner.fullName}</p>
-            <p>{group.members.length} members</p>
+            <h3>{group.name || 'Untitled group'}</h3>
+            <p>Owned by: {group.owner?.fullName || 'Unknown'}</p>
+            <p>{group.members?.length ?? 0} members</p>
           </div>
           <button
             className="ml-3"

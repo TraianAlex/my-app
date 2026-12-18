@@ -6,6 +6,7 @@ import { useUser } from '../../../common/auth';
 import {
   useProtectedResource,
   postWithCredentials,
+  deleteWithCredentials,
 } from '../../../common/hooks/data';
 import { SharedEmailsList } from './SharedEmailsList';
 
@@ -14,6 +15,7 @@ export const PhotoDetailPage = () => {
   // @ts-ignore
   const { id } = useParams();
   const [errorShare, setErrorShare] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
   const {
     error,
     isLoading,
@@ -21,11 +23,11 @@ export const PhotoDetailPage = () => {
     setData: setPhoto,
   } = useProtectedResource(`/photo-sharing/photos/${id}`, {});
   const { user } = useUser();
-  const userIsOwner = user.uid === photo?.ownerId?.id;
+  const userIsOwner = user?.uid === photo?.ownerId?.id;
 
   const shareWithEmail = async (email) => {
     if (!email) {
-      toast('Please insert an email!');
+      toast('Please select a user to share with!');
       return;
     }
     const response = await postWithCredentials(
@@ -37,7 +39,35 @@ export const PhotoDetailPage = () => {
     // @ts-ignore
     const updatedPhoto = await response.json();
     // @ts-ignore
-    response.ok ? setPhoto(updatedPhoto) : setErrorShare(updatedPhoto.message);
+    if (response.ok) {
+      setPhoto(updatedPhoto);
+      toast(`Shared with ${email}`);
+    } else {
+      setErrorShare(updatedPhoto.message);
+    }
+  };
+
+  const deletePhoto = async () => {
+    if (!window.confirm('Delete this photo? This cannot be undone.')) {
+      return;
+    }
+    setIsDeleting(true);
+    try {
+      const response = await deleteWithCredentials(`/photo-sharing/photos/${id}`);
+      // @ts-ignore
+      const body = await response.json();
+      // @ts-ignore
+      if (response.ok) {
+        toast(body.message || 'Photo deleted');
+        navigate('/photo-sharing');
+        return;
+      }
+      toast(body.message || 'Could not delete photo');
+    } catch {
+      toast('Could not delete photo');
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   useEffect(() => {
@@ -47,9 +77,15 @@ export const PhotoDetailPage = () => {
     }
   }, [error, errorShare, navigate]);
 
-  return isLoading ? (
-    <p>Loading...</p>
-  ) : (
+  if (isLoading) {
+    return <p>Loading...</p>;
+  }
+
+  if (!photo?.url) {
+    return <p className="p-3">Photo not found</p>;
+  }
+
+  return (
     <div
       className="photo-sharing justify-content-center m-auto py-3"
       style={{ minHeight: '75vh' }}
@@ -63,10 +99,19 @@ export const PhotoDetailPage = () => {
       />
       <div>
         {userIsOwner ? (
-          <SharedEmailsList
-            emails={photo.sharedWith}
-            onShare={shareWithEmail}
-          />
+          <>
+            <SharedEmailsList
+              emails={photo.sharedWith}
+              onShare={shareWithEmail}
+            />
+            <button
+              className="btn btn-danger mt-3"
+              onClick={deletePhoto}
+              disabled={isDeleting}
+            >
+              {isDeleting ? 'Deleting...' : 'Delete photo'}
+            </button>
+          </>
         ) : null}
       </div>
     </div>

@@ -7,27 +7,44 @@ export const useProtectedResource = (url, defaultValue) => {
   const [error, setError] = useState('');
 
   const loadResource = useCallback(async () => {
-    const user = firebase.auth().currentUser;
-    if (!user) {
-      setData(defaultValue);
-      return;
-    }
+    setIsLoading(true);
+    setError('');
 
-    const response = await fetch(`${process.env.REACT_APP_API}${url}`, {
-      headers: {
-        AuthToken: await user.getIdToken(),
-      },
-    });
-    const data = await response.json();
-    response.ok ? setData(data) : setError(data.message);
-    setIsLoading(false);
+    try {
+      const user = firebase.auth().currentUser;
+      if (!user) {
+        setData(defaultValue);
+        return;
+      }
+
+      const response = await fetch(`${process.env.REACT_APP_API}${url}`, {
+        headers: {
+          AuthToken: await user.getIdToken(),
+        },
+      });
+
+      const contentType = response.headers.get('content-type') || '';
+      const payload = contentType.includes('application/json')
+        ? await response.json()
+        : { message: await response.text() };
+
+      if (response.ok) {
+        setData(payload);
+      } else {
+        setData(defaultValue);
+        setError(payload.message || 'Request failed');
+      }
+    } catch (err) {
+      setData(defaultValue);
+      setError(err instanceof Error ? err.message : 'Request failed');
+    } finally {
+      setIsLoading(false);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [url]);
 
-  // @ts-ignore
   useEffect(() => {
-    const resources = loadResource();
-    return resources;
+    loadResource();
   }, [loadResource]);
 
   return { error, isLoading, data, setData };
