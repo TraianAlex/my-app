@@ -1,6 +1,4 @@
 import React from 'react';
-import { Alert } from 'react-bootstrap';
-import styled from 'styled-components';
 import Loader from '../../../common/components/Loader';
 import SortButtons from './SortButtons';
 import { useProfile } from '../store/useProfile';
@@ -10,49 +8,60 @@ import { ProfileTable } from './ProfileTable';
 export function Profile() {
   const { profile, loading, error, isCard, toggleView } = useProfile();
 
-  const changeView = () => toggleView(isCard);
+  if (loading) {
+    return (
+      <div className="github-search-status">
+        <Loader />
+      </div>
+    );
+  }
 
-  return loading ? (
-    <Loader />
-  ) : error ? (
-    <Alert variant="danger">
-      <Alert.Heading>{error}</Alert.Heading>
-    </Alert>
-  ) : !error && profile.length > 0 ? (
+  if (error) {
+    return (
+      <div className="github-search-status is-error" role="alert">
+        {error}
+      </div>
+    );
+  }
+
+  if (profile.length === 0) {
+    return (
+      <div className="github-search-empty">
+        Choose a demo organization or search for one to list its repositories.
+      </div>
+    );
+  }
+
+  return (
     <>
-      <div className="mt-4 mb-3 h5">
-        Listing repositories for the user "{profile[0].owner.login}": found{' '}
-        {profile.length} repositories
-        <span
-          className="clearfix float-right font-weight-light text-black-50"
-          onClick={changeView}
+      <div className="github-search-toolbar">
+        <div>
+          <h2>{profile[0].owner.login}</h2>
+          <p>
+            Listing repositories for the user "{profile[0].owner.login}": found{' '}
+            {profile.length} repositories
+          </p>
+        </div>
+        <button
+          type="button"
+          className="github-view-toggle"
+          onClick={() => toggleView(isCard)}
         >
           Toggle view
-        </span>
+        </button>
       </div>
       {isCard && <SortButtons />}
       {isCard ? (
-        <CardsSection>
+        <div className="github-cards">
           {profile.map((row) => (
             <ProfileCard row={row} key={row.id} />
           ))}
-        </CardsSection>
+        </div>
       ) : (
         <ProfileTable />
       )}
     </>
-  ) : null;
+  );
 }
 
 export default Profile;
-
-const CardsSection = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  div:nth-child(odd) {
-    flex: auto;
-  }
-  div:nth-child(even) {
-    flex: auto;
-  }
-`;

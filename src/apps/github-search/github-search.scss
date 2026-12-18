@@ -1,0 +1,306 @@
+.github-search {
+  min-height: calc(100vh - 8rem);
+  margin-top: 4rem;
+  padding: clamp(1rem, 3vw, 1.75rem) clamp(0.85rem, 3vw, 1.5rem) 2.5rem;
+  background:
+    radial-gradient(circle at top right, rgba(36, 41, 47, 0.08), transparent 32%),
+    #f6f8fa;
+  color: #1f2328;
+  font-family: 'Avenir Next', 'Segoe UI', Helvetica, Arial, sans-serif;
+  text-align: left;
+}
+
+.github-search-shell {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+.github-search-hero {
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  border: 1px solid #d8dee4;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 16px 36px rgba(31, 35, 40, 0.06);
+}
+
+.github-search-kicker {
+  margin: 0 0 0.3rem;
+  color: #0969da;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.github-search-hero h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  letter-spacing: -0.03em;
+}
+
+.github-search-hero > p {
+  margin: 0.45rem 0 1rem;
+  color: #656d76;
+}
+
+.github-search-demos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.github-search-demos button {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #d0d7de;
+  border-radius: 999px;
+  background: #f6f8fa;
+  color: #1f2328;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.github-search-demos button:hover,
+.github-search-demos button:focus {
+  border-color: #0969da;
+  background: #ddf4ff;
+  outline: none;
+}
+
+.github-search-form {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.github-search-form input {
+  flex: 1;
+  min-width: 0;
+  height: 2.8rem;
+  padding: 0 0.9rem;
+  border: 1px solid #d0d7de;
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+.github-search-form input:focus {
+  border-color: #0969da;
+  outline: 3px solid rgba(9, 105, 218, 0.16);
+}
+
+.github-search-form button,
+.github-sort button,
+.github-view-toggle {
+  height: 2.8rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.github-search-form button {
+  background: #1f2328;
+  color: #fff;
+}
+
+.github-search-form button:hover,
+.github-search-form button:focus {
+  background: #0969da;
+  outline: none;
+}
+
+.github-search-empty,
+.github-search-status {
+  margin-top: 1rem;
+  padding: 1.4rem 1.2rem;
+  border: 1px dashed #d0d7de;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #656d76;
+  text-align: center;
+}
+
+.github-search-status.is-error {
+  border-style: solid;
+  border-color: #ff8182;
+  background: #ffebe9;
+  color: #cf222e;
+}
+
+.github-search-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin: 1.1rem 0 0.9rem;
+}
+
+.github-search-toolbar h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.github-search-toolbar p {
+  margin: 0.2rem 0 0;
+  color: #656d76;
+  font-size: 0.92rem;
+}
+
+.github-view-toggle {
+  flex: 0 0 auto;
+  border: 1px solid #d0d7de;
+  background: #fff;
+  color: #1f2328;
+}
+
+.github-view-toggle:hover,
+.github-view-toggle:focus {
+  border-color: #0969da;
+  outline: none;
+}
+
+.github-sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.github-sort span {
+  color: #656d76;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.github-sort button {
+  height: 2.3rem;
+  border: 1px solid #d0d7de;
+  background: #fff;
+  color: #1f2328;
+}
+
+.github-sort button:hover,
+.github-sort button:focus {
+  border-color: #0969da;
+  background: #ddf4ff;
+  outline: none;
+}
+
+.github-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.9rem;
+}
+
+.github-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 1rem;
+  border: 1px solid #d8dee4;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(31, 35, 40, 0.05);
+}
+
+.github-card h3 {
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.github-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.7rem;
+}
+
+.github-card-stats span {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: #f6f8fa;
+  color: #656d76;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.github-card p {
+  flex: 1;
+  margin: 0 0 0.8rem;
+  color: #424a53;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.github-card a,
+.github-table a {
+  color: #0969da;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.github-card a:hover,
+.github-table a:hover {
+  text-decoration: underline;
+}
+
+.github-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #d8dee4;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.github-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.github-table th,
+.github-table td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid #eaeef2;
+  text-align: left;
+  vertical-align: top;
+}
+
+.github-table th {
+  background: #f6f8fa;
+  color: #424a53;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.github-table th.is-sortable {
+  cursor: pointer;
+}
+
+.github-table th.is-sortable:hover {
+  color: #0969da;
+}
+
+.github-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.github-search .spinner-border {
+  margin: 2rem auto;
+}
+
+@media (max-width: 700px) {
+  .github-search-form,
+  .github-search-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .github-view-toggle,
+  .github-search-form button {
+    width: 100%;
+  }
+}
