@@ -1,12 +1,17 @@
 import React from 'react';
 import Modal from 'react-modal';
-import { Button } from 'react-bootstrap';
 import { toast } from 'react-toastify';
 import { useSetState } from 'common/hooks/useSetState';
 
 Modal.setAppElement('#root');
 
-export default function AddModal({ isOpen, onAdd, onClose }) {
+type AddModalProps = {
+  isOpen: boolean;
+  onAdd: (cardText: string) => void;
+  onClose: (value?: boolean) => void;
+};
+
+export default function AddModal({ isOpen, onAdd, onClose }: AddModalProps) {
   const [{ cardText, isDone }, setState] = useSetState({
     cardText: '',
     isDone: false,
@@ -28,19 +33,9 @@ export default function AddModal({ isOpen, onAdd, onClose }) {
   return (
     <Modal
       isOpen={isOpen}
-      style={{
-        content: {
-          top: '50%',
-          left: '50%',
-          right: 'auto',
-          bottom: 'auto',
-          marginRight: '-50%',
-          transform: 'translate(-50%, -50%)',
-          width: '250px',
-          height: '270px',
-        },
-      }}
-      contentLabel="Example Modal"
+      className="card-modal"
+      overlayClassName="card-modal-overlay"
+      contentLabel="Add a new card"
     >
       {isDone && (
         <div>
@@ -50,57 +45,44 @@ export default function AddModal({ isOpen, onAdd, onClose }) {
               ✅
             </span>
           </h2>
-          <Button
-            className="mt-4 bg-dark text-white p-1 w-100 align-content-center"
-            style={{ fontSize: 18 }}
-            onClick={onClose}
-          >
-            Close
-          </Button>
+          <div className="card-modal-actions">
+            <button
+              type="button"
+              className="card-modal-primary"
+              onClick={() => onClose()}
+            >
+              Close
+            </button>
+          </div>
         </div>
       )}
 
       {!isDone && (
         <>
           <h4>Add a new card</h4>
-
-          <div
-            style={{
-              fontSize: 14,
-              fontWeight: 700,
-            }}
-          >
-            Card text
-          </div>
+          <label htmlFor="card-text">Card text</label>
           <input
+            id="card-text"
             type="text"
-            className="form-control-plaintext"
-            style={{
-              border: '1px solid #333',
-              width: '100%',
-              margin: '0 auto',
-              fontSize: 17,
-              padding: 4,
-              marginTop: 5,
-            }}
             value={cardText}
             onChange={(ev) => setState({ cardText: ev.target.value })}
           />
-
-          <Button
-            className="mt-4 bg-dark text-white p-1 w-100 align-content-center"
-            style={{ fontSize: 18 }}
-            onClick={handleClickAdd}
-          >
-            Add
-          </Button>
-          <Button
-            className="mt-2 bg-dark text-white p-1 w-100 align-content-center"
-            style={{ fontSize: 18 }}
-            onClick={onClose}
-          >
-            Cancel
-          </Button>
+          <div className="card-modal-actions">
+            <button
+              type="button"
+              className="card-modal-secondary"
+              onClick={() => onClose()}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="card-modal-primary"
+              onClick={handleClickAdd}
+            >
+              Add
+            </button>
+          </div>
         </>
       )}
     </Modal>

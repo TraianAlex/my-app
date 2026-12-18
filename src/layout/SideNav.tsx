@@ -11,13 +11,11 @@ export const SideNav = ({ isOpen }) => {
       <Link to="/">Cards</Link>
       <Link to="/todo">Todo</Link>
       <Link to="/github-card">Github Card</Link>
-      <Link to="/results">Results</Link>
       <Link to="/meal-tracker">Meal Tracker</Link>
       <Link to="/x-o">X-O Game</Link>
       <Link to="/star-match">Star Match</Link>
       <Link to="/github-search">GitHub Search</Link>
       <Link to="/stocks">Stocks</Link>
-      <Link to="/google-sheet">Google Sheet</Link>
     </SideDiv>
   );
 };

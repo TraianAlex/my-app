@@ -19,11 +19,11 @@ type CardProps = {
 export const Card = memo(
   ({ card, onDragStart, onDragEnd, onDoubleClick }: CardProps) => {
     const setClickOffset = (ev: React.MouseEvent<HTMLDivElement>) => {
-      const clickOffset = {
-        x: ev.clientX - parseFloat(ev.currentTarget.style.left),
-        y: ev.clientY - parseFloat(ev.currentTarget.style.top),
-      };
-      onDragStart(clickOffset);
+      const rect = ev.currentTarget.getBoundingClientRect();
+      onDragStart({
+        x: ev.clientX - rect.left,
+        y: ev.clientY - rect.top,
+      });
     };
 
     return (
@@ -31,15 +31,14 @@ export const Card = memo(
         onMouseDown={setClickOffset}
         onMouseUp={onDragEnd}
         onDoubleClick={onDoubleClick}
-        className="p-3 bg-white text-break"
+        className="board-card text-break"
+        role="button"
+        tabIndex={0}
+        aria-label={card.label}
         style={{
-          maxWidth: '250px',
           position: 'absolute',
           left: card.position.left,
           top: card.position.top,
-          cursor: 'move',
-          userSelect: 'none',
-          fontSize: '18px',
         }}
         key={card.id}
       >

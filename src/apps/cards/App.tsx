@@ -1,4 +1,11 @@
-import React, { useRef, useState, useCallback, lazy, Suspense } from 'react';
+import React, {
+  useRef,
+  useState,
+  useCallback,
+  useEffect,
+  lazy,
+  Suspense,
+} from 'react';
 import './App.scss';
 import useComponentSize from '@rehooks/component-size';
 import { v4 as uuid } from 'uuid';
@@ -11,7 +18,9 @@ import { useConfirmDelete } from '../../common/components/ConfirmDelete';
 const AddModal = lazy(() => import('./AddModal'));
 
 const ModalLoader = () => (
-  <div className="Modal-Loader w-100 h-100 bg-info">Loading</div>
+  <div className="Modal-Loader" role="status">
+    Loading
+  </div>
 );
 
 const App = () => {
@@ -25,24 +34,56 @@ const App = () => {
     dragOffset: { x: number; y: number };
   } | null>(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
-  const boardRef = useRef(null);
+  const boardRef = useRef<HTMLDivElement>(null);
   const boardSize = useComponentSize(boardRef);
   const { height, width } = boardSize;
 
+  const clampPosition = (left: number, top: number) => {
+    const minTop = width < 700 ? 290 : 8;
+    const maxLeft = Math.max(8, width - 268);
+    const maxTop = Math.max(minTop, height - 96);
+    return {
+      left: Math.min(Math.max(left, 8), maxLeft),
+      top: Math.min(Math.max(top, minTop), maxTop),
+    };
+  };
+
+  useEffect(() => {
+    if (!width || !height) {
+      return;
+    }
+    let changed = false;
+    const nextCards = { ...cards };
+    Object.values(cards).forEach((card) => {
+      const position = clampPosition(card.position.left, card.position.top);
+      if (
+        position.left !== card.position.left ||
+        position.top !== card.position.top
+      ) {
+        changed = true;
+        nextCards[card.id] = { ...card, position };
+      }
+    });
+    if (changed) {
+      setCards(nextCards);
+    }
+  }, [width, height]);
+
   const updateCardsOnMouseMove = (ev: React.MouseEvent<HTMLDivElement>) => {
-    if (!dragCardInfo) {
+    if (!dragCardInfo || !boardRef.current) {
       return;
     }
     const { card, dragOffset } = dragCardInfo;
+    const board = boardRef.current.getBoundingClientRect();
 
     setCards({
       ...cards,
       [card.id]: {
         ...card,
-        position: {
-          top: ev.pageY - dragOffset.y,
-          left: ev.pageX - dragOffset.x,
-        },
+        position: clampPosition(
+          ev.clientX - board.left - dragOffset.x,
+          ev.clientY - board.top - dragOffset.y,
+        ),
       },
     });
   };
@@ -70,8 +111,9 @@ const App = () => {
     if (!confirmed) {
       return;
     }
-    delete cards[card.id];
-    setCards({ ...cards });
+    const nextCards = { ...cards };
+    delete nextCards[card.id];
+    setCards(nextCards);
   };
 
   const cardEls = Object.values(cards).map((card) => (
@@ -85,7 +127,23 @@ const App = () => {
   ));
 
   return (
-    <div className="App-card" ref={boardRef} onMouseMove={updateCardsOnMouseMove}>
+    <div
+      className="App-card"
+      ref={boardRef}
+      onMouseMove={updateCardsOnMouseMove}
+      onMouseUp={() => setDragCardInfo(null)}
+    >
+      <div className="card-board-intro">
+        <p className="card-board-kicker">Home board</p>
+        <h1>Cards</h1>
+        <p>Drag a card to move it. Double-click a card to delete it.</p>
+      </div>
+      {Object.keys(cards).length === 0 && (
+        <div className="card-empty">
+          <strong>No cards yet</strong>
+          <span>Add one, then drag it anywhere on the board.</span>
+        </div>
+      )}
       {cardEls}
       <Summary cards={cards} />
       <AddButton onClick={showDialog} />

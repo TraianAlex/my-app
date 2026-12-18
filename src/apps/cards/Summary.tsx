@@ -34,11 +34,21 @@ export const Summary = memo(
       return distanceCals;
     }, [cardsArray]);
 
+    const canCompare = cardsKeysLength > 1;
+
     return (
-      <div className={`mt-2 Summary Summary-${position}`}>
-        <div>You have {cardsKeysLength} cards!</div>
-        <div>Max difference in labels: {distances.max}</div>
-        <div>Min difference in labels: {distances.min}</div>
+      <div className={`Summary Summary-${position}`}>
+        <p className="Summary-count">
+          {cardsKeysLength} {cardsKeysLength === 1 ? 'card' : 'cards'}
+        </p>
+        <p className="Summary-stat">
+          <span>Max difference</span>
+          <strong>{canCompare ? distances.max : '—'}</strong>
+        </p>
+        <p className="Summary-stat">
+          <span>Min difference</span>
+          <strong>{canCompare ? distances.min : '—'}</strong>
+        </p>
 
         <CornerButton
           setPosition={setPosition}
@@ -63,7 +73,4 @@ export const Summary = memo(
       </div>
     );
   },
-  (prevProps, newProps) =>
-    Object.values(prevProps.cards).length ===
-    Object.values(newProps.cards).length,
 );
