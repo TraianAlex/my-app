@@ -8,5 +8,3 @@ export const MessagesListItem = ({ message }) => (
     </div>
   </div>
 );
-
-// l 6 - message.userId.fullName

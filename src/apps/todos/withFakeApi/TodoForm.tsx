@@ -26,7 +26,6 @@ const TodoForm = () => {
     if (todo) {
       setTodoTitle(todo.title);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [todo]);
 
   return (

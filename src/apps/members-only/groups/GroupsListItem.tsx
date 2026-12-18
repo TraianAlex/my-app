@@ -64,5 +64,3 @@ export const GroupsListItem = ({ group }) => {
     </div>
   );
 };
-
-// l 30 - group.ownerId.fullName

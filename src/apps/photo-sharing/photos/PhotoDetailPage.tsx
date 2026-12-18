@@ -13,7 +13,6 @@ import { useConfirmDelete } from '../../../common/components/ConfirmDelete';
 
 export const PhotoDetailPage = () => {
   const navigate = useNavigate();
-  // @ts-ignore
   const { id } = useParams();
   const [errorShare, setErrorShare] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -43,9 +42,7 @@ export const PhotoDetailPage = () => {
         email,
       },
     );
-    // @ts-ignore
     const updatedPhoto = await response.json();
-    // @ts-ignore
     if (response.ok) {
       setPhoto(updatedPhoto);
       toast(`Shared with ${email}`);
@@ -64,9 +61,7 @@ export const PhotoDetailPage = () => {
     setIsDeleting(true);
     try {
       const response = await deleteWithCredentials(`/photo-sharing/photos/${id}`);
-      // @ts-ignore
       const body = await response.json();
-      // @ts-ignore
       if (response.ok) {
         toast(body.message || 'Photo deleted');
         navigate('/photo-sharing');

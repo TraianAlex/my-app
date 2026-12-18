@@ -1,11 +1,14 @@
 import firebase from '../../firebase/firebase';
 
-export const uploadFile = async (url: string, formData: FormData) => {
+export const uploadFile = async (
+  url: string,
+  formData: FormData,
+): Promise<Response | undefined> => {
   const user = firebase.auth().currentUser;
 
   if (!user) {
     console.log('Error: trying to make an authed request while not logged in');
-    return [];
+    return;
   }
 
   const response = await fetch(`${process.env.REACT_APP_API}${url}`, {

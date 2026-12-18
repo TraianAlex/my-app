@@ -14,7 +14,6 @@ export const GroupPage = () => {
   const [messageValue, setMessageValue] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
-  // @ts-ignore
   const { id } = useParams();
   const { user } = useUser();
   const confirmDelete = useConfirmDelete();

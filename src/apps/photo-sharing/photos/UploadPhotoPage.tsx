@@ -18,9 +18,11 @@ export const UploadPhotoPage = () => {
     formData.append('title', titleValue);
     formData.append('file', selectedFile);
     const response = await uploadFile('/photo-sharing/upload', formData);
-    // @ts-ignore
+    if (!response) {
+      toast('You need to be signed in to upload a photo.');
+      return;
+    }
     const data = await response.json();
-    // @ts-ignore
     if (response.ok) {
       toast(data.message);
     }

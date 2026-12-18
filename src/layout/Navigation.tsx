@@ -36,15 +36,6 @@ export const Navigation = ({
               Todo
             </Nav.Link>
             <NavDropdown
-              title="RxJS"
-              id="responsive-nav-dropdown"
-              className="d-flex flex-column align-items-center"
-            >
-              <NavDropdown.Item onClick={() => handleNavClick('/results')}>
-                Results
-              </NavDropdown.Item>
-            </NavDropdown>
-            <NavDropdown
               title="Apps"
               id="basic-nav-dropdown"
               className="d-flex flex-column align-items-center"

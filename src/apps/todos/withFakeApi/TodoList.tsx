@@ -16,8 +16,6 @@ const TodoList = () => {
 
   useEffect(() => {
     getTodos();
-    // Fetch once when the fake-API list mounts.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

@@ -9,5 +9,3 @@ export const RequestsListItem = ({ request, onAccept, onReject }) => (
     </button>
   </div>
 );
-
-// l 5 - request.userId.fullName
