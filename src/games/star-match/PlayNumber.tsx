@@ -1,11 +1,13 @@
 import React from 'react';
-import { colors } from './utils';
 
 export const PlayNumber = (props) => (
   <button
-    className="number"
-    style={{ backgroundColor: colors[props.status] }}
+    type="button"
+    className={`number number-${props.status}`}
     onClick={() => props.onClick(props.number, props.status)}
+    disabled={props.disabled || props.status === 'used'}
+    aria-pressed={props.status === 'candidate' || props.status === 'wrong'}
+    aria-label={`Number ${props.number}, ${props.status}`}
   >
     {props.number}
   </button>

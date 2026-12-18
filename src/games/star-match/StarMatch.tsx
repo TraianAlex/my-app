@@ -8,19 +8,6 @@ import './StarMatch.scss';
 
 const Game = (props) => {
   const { range, sum } = utils;
-  // const [stars, setStars] = useState(random(1, 9));
-  // const [availableNums, setAvailableNums] = useState(range(1, 9));
-  // const [candidateNums, setCandidateNums] = useState([]);
-  // const [secondsLeft, setSecondsLeft] = useState(3);
-
-  // useEffect(() => {
-  //   if (secondsLeft > 0 && availableNums.length > 0) {
-  //     const timerId = setTimeout(() => {
-  //       setSecondsLeft(secondsLeft - 1);
-  //     }, 1000);
-  //     return () => clearTimeout(timerId);
-  //   }
-  // });
   const {
     stars,
     availableNums,
@@ -52,44 +39,44 @@ const Game = (props) => {
         ? [...candidateNums, number]
         : candidateNums.filter((cn) => cn !== number);
 
-    // if (sum(newCandidatesNums) !== stars) {
-    //   setCandidateNums(newCandidatesNums);
-    // } else {
-    //   const newAvailableNums = availableNums.filter(
-    //     (n) => !newCandidatesNums.includes(n)
-    //   );
-    //   setStars(randomSumIn(newAvailableNums, 9));
-    //   setAvailableNums(newAvailableNums);
-    //   setCandidateNums([]);
-    // }
     setGameState(newCandidatesNums);
   };
 
   return (
-    <div className="game">
-      <div className="pt-5">
-        Pick 1 or more numbers that sum to the number of stars
-      </div>
-      <div className="body">
-        <div className="left">
-          {gameStatus !== 'active' ? (
-            <PlayAgain onClick={props.startNewGame} gameStatus={gameStatus} />
-          ) : (
-            <StarsDisplay count={stars} />
-          )}
+    <div className="star-match">
+      <div className="star-panel">
+        <h1>Star Match</h1>
+        <p className="star-help">
+          Pick 1 or more numbers that sum to the number of stars
+        </p>
+        <div
+          className={`star-timer${
+            gameStatus === 'active' && secondsLeft <= 3 ? ' is-urgent' : ''
+          }${gameStatus !== 'active' ? ' is-complete' : ''}`}
+        >
+          Time Remaining: {secondsLeft}
         </div>
-        <div className="right">
-          {range(1, 9).map((number) => (
-            <PlayNumber
-              key={number}
-              status={numberStatus(number)}
-              number={number}
-              onClick={onNumberClick}
-            />
-          ))}
+        <div className="star-body">
+          <div className="star-left">
+            {gameStatus !== 'active' ? (
+              <PlayAgain onClick={props.startNewGame} gameStatus={gameStatus} />
+            ) : (
+              <StarsDisplay count={stars} />
+            )}
+          </div>
+          <div className="star-right">
+            {range(1, 9).map((number) => (
+              <PlayNumber
+                key={number}
+                status={numberStatus(number)}
+                number={number}
+                disabled={gameStatus !== 'active'}
+                onClick={onNumberClick}
+              />
+            ))}
+          </div>
         </div>
       </div>
-      <div className="timer">Time Remaining: {secondsLeft}</div>
     </div>
   );
 };
@@ -99,5 +86,3 @@ export const StarMatch = () => {
 
   return <Game key={gameId} startNewGame={() => setGameId(gameId + 1)} />;
 };
-
-//jsdrops.com/rgs3.1 - 9

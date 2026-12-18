@@ -1,63 +1,265 @@
-.game {
-  min-height: 80vh;
-  max-width: 500px;
-  margin: 0 auto;
-  font-size: calc(10px + 2vmin);
+.star-match {
+  min-height: calc(100vh - 9rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 2.5rem) 1rem 2rem;
+  font-family: 'Century Gothic', Futura, 'Segoe UI', sans-serif;
+  color: #243044;
+  background:
+    radial-gradient(circle at top left, rgba(255, 196, 61, 0.2), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(36, 99, 168, 0.14), transparent 36%),
+    #f4f7fb;
 
-  .body {
+  .star-panel {
+    width: min(100%, 720px);
+    padding: clamp(1.1rem, 4vw, 1.75rem);
+    background: #fff;
+    border: 1px solid #e4eaf2;
+    border-radius: 24px;
+    box-shadow: 0 18px 40px rgba(36, 48, 68, 0.1);
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0 0 0.55rem;
+    font-size: clamp(1.6rem, 5vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .star-help {
+    margin: 0 auto 0.9rem;
+    max-width: 34rem;
+    color: #5b6b80;
+    font-size: clamp(0.92rem, 3.2vw, 1.05rem);
+    line-height: 1.45;
+  }
+
+  .star-timer {
+    display: inline-block;
+    margin: 0 0 1.15rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    background: #eef3f9;
+    color: #35506e;
+    font-size: clamp(0.95rem, 3.4vw, 1.1rem);
+    font-weight: 700;
+  }
+
+  .star-timer.is-urgent {
+    background: #fdecea;
+    color: #b42318;
+  }
+
+  .star-timer.is-complete {
+    background: #eef3f9;
+    color: #35506e;
+  }
+
+  .star-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(0.85rem, 3vw, 1.25rem);
+    align-items: stretch;
+  }
+
+  .star-left,
+  .star-right {
+    min-height: 280px;
+    padding: clamp(0.85rem, 3vw, 1.15rem);
+    border: 1px solid #e4eaf2;
+    border-radius: 18px;
+    background: #f7f9fc;
+  }
+
+  .star-left {
     display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-    .left {
-      text-align: center;
-      width: 50%;
-      border: thin solid #ddd;
+  .stars-display {
+    width: 100%;
+  }
 
-      .star {
-        display: inline-block;
-        margin: 0 15px;
-        color: rgb(41, 32, 32);
+  .star-count {
+    margin-bottom: 0.35rem;
+    color: #b58100;
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1;
+  }
 
-        &:after {
-          content: "\2605";
-          font-size: 45px;
-        }
-      }
+  .stars {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.15rem 0.35rem;
+  }
 
-      .game-done {
-        .message {
-          font-size: 2rem;
-          font-weight: bold;
-          margin: 15px;
-        }
-      }
-    }
+  .star {
+    color: #f0b429;
+    line-height: 1;
+    text-shadow: 0 1px 0 rgba(181, 129, 0, 0.18);
 
-    .right {
-      text-align: center;
-      padding: 10px;
-      width: 50%;
-      border: thin solid #ddd;
-
-      .number {
-        background-color: #eee;
-        border: thin solid #ddd;
-        width: 45px;
-        height: 45px;
-        margin: 10px;
-        font-size: 25px;
-
-        &:focus,
-        &:active {
-          outline: none;
-          border: thin solid #ddd;
-        }
-      }
+    &:after {
+      content: '\2605';
+      font-size: clamp(3.4rem, 13vw, 4.8rem);
     }
   }
 
-  .timer {
-    color: #666;
-    margin-top: 3px;
-    margin-left: 3px;
+  .star-right {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 2.2vw, 12px);
+    align-content: center;
+  }
+
+  .number {
+    aspect-ratio: 1;
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px #d5deea;
+    color: #243044;
+    font-size: clamp(1.15rem, 4.4vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease,
+      box-shadow 0.15s ease, color 0.15s ease;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 2px #2463a8;
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    &:disabled:not(.number-used) {
+      opacity: 0.72;
+    }
+  }
+
+  .number-available:hover {
+    background: #eef4fb;
+  }
+
+  .number-candidate {
+    background: #2463a8;
+    box-shadow: none;
+    color: #fff;
+
+    &:hover {
+      background: #1d5490;
+    }
+
+    &:focus {
+      box-shadow: inset 0 0 0 2px #9ec2e8;
+    }
+  }
+
+  .number-wrong {
+    background: #d92d20;
+    box-shadow: none;
+    color: #fff;
+
+    &:hover {
+      background: #b42318;
+    }
+
+    &:focus {
+      box-shadow: inset 0 0 0 2px #f3b4ae;
+    }
+  }
+
+  .number-used {
+    background: #e7f6ec;
+    box-shadow: inset 0 0 0 1px #b7e0c4;
+    color: #1f7a3a;
+  }
+
+  .game-done {
+    width: 100%;
+    padding: 0.4rem 0.2rem;
+  }
+
+  .game-done .message {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.7rem, 6vw, 2.2rem);
+    font-weight: 700;
+  }
+
+  .game-done.is-won .message {
+    color: #1f7a3a;
+  }
+
+  .game-done.is-lost .message {
+    color: #b42318;
+  }
+
+  .game-done-note {
+    margin: 0 0 1rem;
+    color: #5b6b80;
+    font-size: 0.98rem;
+    line-height: 1.4;
+  }
+
+  .star-play-again {
+    width: min(100%, 220px);
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 12px;
+    background: #243044;
+    font-size: clamp(1rem, 3.2vw, 1.1rem);
+    font-weight: 700;
+
+    &:hover,
+    &:focus {
+      background: #1b2534;
+    }
+  }
+}
+
+@media (max-width: 680px) {
+  .star-match {
+    align-items: flex-start;
+    padding-top: 1rem;
+
+    .star-panel {
+      border-radius: 18px;
+    }
+
+    .star-body {
+      grid-template-columns: 1fr;
+    }
+
+    .star-left {
+      min-height: 210px;
+    }
+
+    .star:after {
+      font-size: clamp(3.1rem, 16vw, 4.1rem);
+    }
+
+    .star-right {
+      min-height: 0;
+    }
+
+    .number {
+      border-radius: 12px;
+    }
   }
 }

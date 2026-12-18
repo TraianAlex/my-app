@@ -2,14 +2,16 @@ import React from 'react';
 import { Button } from 'react-bootstrap';
 
 export const PlayAgain = (props) => (
-  <div className="game-done">
-    <div
-      className="message"
-      style={{ color: props.gameStatus === 'lost' ? 'red' : 'green' }}
-    >
+  <div className={`game-done is-${props.gameStatus}`}>
+    <div className="message">
       {props.gameStatus === 'lost' ? 'Game Over' : 'Nice'}
     </div>
-    <Button className="mt-4" onClick={props.onClick}>
+    <p className="game-done-note">
+      {props.gameStatus === 'lost'
+        ? 'Time ran out before every number was used.'
+        : 'You matched every star.'}
+    </p>
+    <Button className="star-play-again" onClick={props.onClick}>
       Play Again
     </Button>
   </div>
