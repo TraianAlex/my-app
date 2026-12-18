@@ -3,13 +3,13 @@ import { PhotosListItem } from './PhotosListItem';
 
 export const SharedPhotosList = ({ isLoading, photos }) => {
   if (isLoading) {
-    return <p>Loading...</p>;
+    return <p className="photo-status">Loading shared photos...</p>;
   }
 
   const list = Array.isArray(photos) ? photos : [];
 
   if (list.length === 0) {
-    return <p className="p-3 mb-0">No photos shared yet</p>;
+    return <p className="photo-empty">No photos shared yet</p>;
   }
 
   return (

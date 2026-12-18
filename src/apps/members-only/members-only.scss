@@ -82,14 +82,18 @@
   .members-nav-user {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.75rem;
+    max-width: 100%;
   }
 
   .members-nav-user p {
     margin: 0;
+    min-width: 0;
     color: #5d7266;
     font-size: 0.92rem;
     font-weight: 700;
+    overflow-wrap: anywhere;
   }
 
   .members-sign-out {
@@ -360,6 +364,10 @@
   .members-nav {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .members-nav .members-nav-user {
+    width: 100%;
   }
 
   .members-panel,

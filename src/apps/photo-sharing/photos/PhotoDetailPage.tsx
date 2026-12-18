@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useUser } from '../../../common/auth';
@@ -10,6 +10,7 @@ import {
 } from '../../../common/hooks/data';
 import { SharedEmailsList } from './SharedEmailsList';
 import { useConfirmDelete } from '../../../common/components/ConfirmDelete';
+import '../photo-sharing.scss';
 
 export const PhotoDetailPage = () => {
   const navigate = useNavigate();
@@ -83,26 +84,38 @@ export const PhotoDetailPage = () => {
   }, [error, errorShare, navigate]);
 
   if (isLoading) {
-    return <p>Loading...</p>;
+    return (
+      <div className="photo-sharing photo-page">
+        <p className="photo-status">Loading photo...</p>
+      </div>
+    );
   }
 
   if (!photo?.url) {
-    return <p className="p-3">Photo not found</p>;
+    return (
+      <div className="photo-sharing photo-page">
+        <p className="photo-empty">Photo not found</p>
+      </div>
+    );
   }
 
   return (
-    <div
-      className="photo-sharing justify-content-center m-auto py-3"
-      style={{ minHeight: '75vh' }}
-    >
-      <h3>{photo.title}</h3>
-      <img
-        src={`${process.env.REACT_APP_API}/photo-sharing${photo.url}`}
-        className="img-fluid mb-4"
-        width="750"
-        alt={photo.title}
-      />
-      <div>
+    <div className="photo-sharing photo-page">
+      <div className="photo-card">
+        <Link className="photo-back" to="/photo-sharing">
+          Back to photos
+        </Link>
+        <header className="photo-card-header">
+          <div>
+            <p className="photo-kicker">{userIsOwner ? 'Yours' : 'Shared'}</p>
+            <h2>{photo.title}</h2>
+          </div>
+        </header>
+        <img
+          src={`${process.env.REACT_APP_API}/photo-sharing${photo.url}`}
+          className="photo-detail-image"
+          alt={photo.title}
+        />
         {userIsOwner ? (
           <>
             <SharedEmailsList
@@ -110,7 +123,8 @@ export const PhotoDetailPage = () => {
               onShare={shareWithEmail}
             />
             <button
-              className="btn btn-danger mt-3"
+              className="photo-delete"
+              type="button"
               onClick={deletePhoto}
               disabled={isDeleting}
             >

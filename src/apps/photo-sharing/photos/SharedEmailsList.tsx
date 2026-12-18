@@ -11,16 +11,17 @@ export const SharedEmailsList = ({ emails, onShare }) => {
   const shareUsers = Array.isArray(users) ? users : [];
 
   return (
-    <div className="mb-3">
-      {shared.length ? <h3>Shared with:</h3> : <h3>No shared yet</h3>}
-      {shared.map((user) => (
-        <div key={user._id}>
-          <p>{user.email}</p>
-        </div>
-      ))}
-      <div className="d-flex justify-content-center m-auto pt-3 w-50 flex-wrap">
+    <div className="photo-share">
+      <h3>{shared.length ? 'Shared with' : 'Not shared yet'}</h3>
+      {shared.length > 0 && (
+        <ul className="photo-share-list">
+          {shared.map((user) => (
+            <li key={user._id}>{user.email}</li>
+          ))}
+        </ul>
+      )}
+      <div className="photo-share-row">
         <select
-          className="flex-grow-1 flex-shrink-0 w-100 mr-1 mb-2"
           value={inviteEmailValue}
           onChange={(e) => setInviteEmailValue(e.target.value)}
           disabled={isLoadingUsers}
@@ -35,7 +36,7 @@ export const SharedEmailsList = ({ emails, onShare }) => {
           ))}
         </select>
         <button
-          className="flex-grow-1 flex-shrink-0 w-10"
+          type="button"
           onClick={() => {
             onShare(inviteEmailValue);
             setInviteEmailValue('');

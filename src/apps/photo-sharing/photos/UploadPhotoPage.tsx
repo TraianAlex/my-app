@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Form } from 'react-bootstrap';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { uploadFile } from '../../../common/hooks/data';
+import '../photo-sharing.scss';
 
 export const UploadPhotoPage = () => {
   const [titleValue, setTitleValue] = useState('');
@@ -30,31 +31,45 @@ export const UploadPhotoPage = () => {
   };
 
   return (
-    <div
-      className="photo-sharing justify-content-center m-auto w-50 pt-5"
-      style={{ minHeight: '70vh' }}
-    >
-      <h3>Upload A New Photo</h3>
-      <input
-        type="text"
-        placeholder="Enter a title for the new photo"
-        className="w-100 mt-5 mb-2"
-        value={titleValue}
-        onChange={(e) => setTitleValue(e.target.value)}
-      />
-      <Form.File
-        label="Choose File"
-        className="w-100 mb-3"
-        accept="image/png, image/jpeg, image/jpg"
-        onChange={(e) => {
-          const file = e.target.files[0];
-          setSelectedFile(file);
-        }}
-        custom
-      ></Form.File>
-      <button className="w-100" onClick={beginUpload}>
-        Upload
-      </button>
+    <div className="photo-sharing photo-page">
+      <div className="photo-card">
+        <Link className="photo-back" to="/photo-sharing">
+          Back to photos
+        </Link>
+        <header className="photo-card-header">
+          <div>
+            <p className="photo-kicker">Yours</p>
+            <h2>Upload A New Photo</h2>
+            <p className="photo-card-copy">
+              Add a title and choose a PNG or JPEG image.
+            </p>
+          </div>
+        </header>
+        <label className="photo-field">
+          <span>Title</span>
+          <input
+            type="text"
+            placeholder="Enter a title for the new photo"
+            value={titleValue}
+            onChange={(e) => setTitleValue(e.target.value)}
+          />
+        </label>
+        <div className="photo-field photo-file">
+          <span>Photo</span>
+          <Form.File
+            label={selectedFile ? selectedFile.name : 'Choose File'}
+            accept="image/png, image/jpeg, image/jpg"
+            onChange={(e) => {
+              const file = e.target.files[0];
+              setSelectedFile(file);
+            }}
+            custom
+          />
+        </div>
+        <button className="photo-submit" type="button" onClick={beginUpload}>
+          Upload
+        </button>
+      </div>
     </div>
   );
 };
