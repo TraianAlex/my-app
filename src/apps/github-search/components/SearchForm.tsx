@@ -56,20 +56,21 @@ export function SearchForm() {
                   type="text"
                   placeholder="Search Users/Orgs"
                   size="sm"
-                  className="mr-5"
                   value={user}
                   onChange={onUserChange}
                 />
               </Col>
               <Col sm={4}>
                 <Button variant="light" size="sm" onClick={handleSubmit}>
-                  <span className="mr-2" role="img" aria-label="Search">&#128269;</span> Search
+                  <span role="img" aria-label="Search">
+                    &#128269;
+                  </span>{' '}
+                  Search
                 </Button>
               </Col>
             </Form.Row>
           </Form>
         </Col>
-        <Col sm></Col>
       </Row>
     </div>
   );

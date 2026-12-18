@@ -1,4 +1,3 @@
-// useState: tic tac toe
 // https://codesandbox.io/s/sleepy-browser-gftkp?file=/src/utils.js
 import React, { useState } from 'react';
 import { Button } from 'react-bootstrap';
@@ -22,33 +21,23 @@ const Board = () => {
 
   const restart = () => setSquares(Array(9).fill(null));
 
-  const renderSquare = (i) => {
-    return (
-      <button className="square" onClick={() => selectSquare(i)}>
-        {squares[i]}
-      </button>
-    );
-  };
-
   return (
-    <div>
-      <div className="mb-2">{status}</div>
-      <div className="board-row">
-        {renderSquare(0)}
-        {renderSquare(1)}
-        {renderSquare(2)}
+    <div className="xo-panel">
+      <h1>Tic Tac Toe</h1>
+      <p className={`xo-status${winner ? ' is-complete' : ''}`}>{status}</p>
+      <div className="xo-board">
+        {squares.map((value, index) => (
+          <button
+            key={index}
+            className={`square${value ? ` square-${value.toLowerCase()}` : ''}`}
+            onClick={() => selectSquare(index)}
+            aria-label={`Square ${index + 1}${value ? `, ${value}` : ''}`}
+          >
+            {value}
+          </button>
+        ))}
       </div>
-      <div className="board-row">
-        {renderSquare(3)}
-        {renderSquare(4)}
-        {renderSquare(5)}
-      </div>
-      <div className="board-row">
-        {renderSquare(6)}
-        {renderSquare(7)}
-        {renderSquare(8)}
-      </div>
-      <Button className="mt-2" onClick={restart}>
+      <Button className="xo-restart" onClick={restart}>
         Restart
       </Button>
     </div>
@@ -91,7 +80,7 @@ const calculateWinner = (squares) => {
 
 export const GameXO = () => {
   return (
-    <div className="d-flex flex-column align-items-center justify-content-center game-xo">
+    <div className="game-xo">
       <Board />
     </div>
   );

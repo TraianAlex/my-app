@@ -13,7 +13,7 @@ export const GitHubCard = () => {
       style={{ minHeight: '80vh', fontSize: 'calc(10px + 2vmin)' }}
     >
       <div className="text-center my-3" style={{ fontSize: '1.5em' }}>
-        The GitHub Cards
+        GitHub Cards
       </div>
       <FormGithub
         handleSubmit={handleSubmit}
