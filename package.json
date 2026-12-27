@@ -4,7 +4,7 @@
   "private": true,
   "dependencies": {
     "@rehooks/component-size": "^1.0.3",
-    "axios": "^0.34.0",
+    "axios": "^0.36.0",
     "bootstrap": "^4.4.1",
     "firebase": "^8.2.10",
     "font-awesome": "^4.7.0",
