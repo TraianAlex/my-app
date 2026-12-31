@@ -3,6 +3,8 @@ import firebase from '../../common/firebase/firebase';
 
 import { secret } from '../../env';
 
+const STOCK_HISTORY_REFRESH_MS = 30 * 60 * 1000;
+
 const zip = (keys: string[], values: number[]) =>
   keys.reduce<Record<string, number>>(
     (acc, key, i) => ({
@@ -14,6 +16,7 @@ const zip = (keys: string[], values: number[]) =>
 
 export const useStockHistory = (symbol) => {
   const [stockHistory, setStockHistory] = useState<Record<string, number>>({});
+  const [historyUpdatedAt, setHistoryUpdatedAt] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -21,6 +24,7 @@ export const useStockHistory = (symbol) => {
     const user = firebase.auth().currentUser;
     if (!user || !symbol) {
       setStockHistory({});
+      setHistoryUpdatedAt(null);
       return;
     }
 
@@ -52,6 +56,9 @@ export const useStockHistory = (symbol) => {
       const priceSnapshots = times.map((time) => series[time]['4. close']);
 
       setStockHistory(zip(times, priceSnapshots));
+      setHistoryUpdatedAt(
+        typeof fullHistory.updatedAt === 'string' ? fullHistory.updatedAt : null,
+      );
       setError('');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not load stock history');
@@ -62,9 +69,9 @@ export const useStockHistory = (symbol) => {
 
   useEffect(() => {
     loadStockHistory();
-    const interval = setInterval(loadStockHistory, 300000);
+    const interval = setInterval(loadStockHistory, STOCK_HISTORY_REFRESH_MS);
     return () => clearInterval(interval);
   }, [loadStockHistory]);
 
-  return { stockHistory, loadStockHistory, error, isLoading };
+  return { stockHistory, historyUpdatedAt, loadStockHistory, error, isLoading };
 };

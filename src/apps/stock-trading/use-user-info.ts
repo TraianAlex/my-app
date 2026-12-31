@@ -34,6 +34,8 @@ export const useUserInfo = () => {
 
   useEffect(() => {
     loadUserInfo();
+    const interval = setInterval(loadUserInfo, 30 * 60 * 1000);
+    return () => clearInterval(interval);
   }, [loadUserInfo]);
 
   return [userInfo, setUserInfo, loadUserInfo, error] as const;

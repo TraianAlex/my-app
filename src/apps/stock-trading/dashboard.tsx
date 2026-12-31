@@ -29,8 +29,13 @@ export const DashboardStocks = () => {
   const sharesValue = userInfo?.sharesValue;
   const numberOfSharesOwned = userInfo?.numberOfSharesOwned;
   const symbol = userInfo?.symbol;
-  const { stockHistory, loadStockHistory, error: historyError, isLoading } =
-    useStockHistory(symbol);
+  const {
+    stockHistory,
+    historyUpdatedAt,
+    loadStockHistory,
+    error: historyError,
+    isLoading,
+  } = useStockHistory(symbol);
   const prices = Object.values(stockHistory).map((price) => Number(price));
   const dates = Object.keys(stockHistory);
   const lastPrice = prices.length ? prices[prices.length - 1] : undefined;
@@ -162,7 +167,11 @@ export const DashboardStocks = () => {
         toast(body.message || 'Could not refresh prices');
         return;
       }
-      toast('Stock history refreshed');
+      if (body.stale) {
+        toast('Prices are still cached. The next Alpha Vantage refresh is available after 30 minutes.');
+      } else {
+        toast('Stock history refreshed');
+      }
       await Promise.all([reloadUserInfo(), loadStockHistory()]);
     } finally {
       setIsRefreshing(false);
@@ -248,12 +257,14 @@ export const DashboardStocks = () => {
               </button>
             </form>
             <p className="stocks-hint">
-              Prices refresh automatically every 12 hours and stay cached.
-              {userInfo?.historyUpdatedAt
-                ? ` Last update ${new Date(userInfo.historyUpdatedAt).toLocaleString(
-                    undefined,
-                    { dateStyle: 'medium', timeStyle: 'short' },
-                  )}.`
+              Prices refresh automatically at most every 30 minutes and stay cached.
+              {historyUpdatedAt || userInfo?.historyUpdatedAt
+                ? ` Last update ${new Date(
+                    historyUpdatedAt || userInfo?.historyUpdatedAt || '',
+                  ).toLocaleString(undefined, {
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                  })}.`
                 : ''}
             </p>
 
