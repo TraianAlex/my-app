@@ -53,6 +53,7 @@
 }
 
 .stocks-hero,
+.stocks-funds,
 .stocks-quote,
 .stocks-ticket {
   background: #fff;
@@ -148,12 +149,28 @@
 }
 
 .stocks-quote h2,
-.stocks-ticket h2 {
+.stocks-ticket h2,
+.stocks-funds h2 {
   margin: 0;
   font-size: clamp(1.7rem, 4vw, 2.2rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
+}
+
+.stocks-funds {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(140px, 0.7fr) auto;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1rem;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+}
+
+.stocks-funds-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
 }
 
 .stocks-price-block {
@@ -269,6 +286,11 @@
   .stocks-quote-top {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .stocks-funds {
+    grid-template-columns: 1fr;
+    align-items: stretch;
   }
 
   .stocks-price-block {

@@ -21,9 +21,11 @@ const formatChange = (value: number) =>
 
 export const DashboardStocks = () => {
   const [numberOfSharesValue, setNumberOfSharesValue] = useState(0);
+  const [fundsAmount, setFundsAmount] = useState('');
   const [tickerInput, setTickerInput] = useState('');
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isSavingTicker, setIsSavingTicker] = useState(false);
+  const [isUpdatingFunds, setIsUpdatingFunds] = useState(false);
   const [userInfo, setUserInfo, reloadUserInfo, userInfoError] = useUserInfo();
   const cashValue = userInfo?.cashValue;
   const sharesValue = userInfo?.sharesValue;
@@ -181,6 +183,42 @@ export const DashboardStocks = () => {
   const buyShares = () => processRequest('buy');
   const sellShares = () => processRequest('sell');
 
+  const updateFunds = async (route: 'add' | 'withdraw') => {
+    const amount = Math.round(Number(fundsAmount) * 100) / 100;
+    if (!Number.isFinite(amount) || amount <= 0) {
+      toast('Enter a positive amount');
+      return;
+    }
+    const headers = await authHeaders();
+    if (!headers) return;
+
+    setIsUpdatingFunds(true);
+    try {
+      const response = await fetch(
+        `${secret('REACT_APP_API')}/stock-trading/funds/${route}`,
+        {
+          method: 'post',
+          body: JSON.stringify({ amount }),
+          headers,
+        },
+      );
+      const body = await response.json();
+      if (response.ok) {
+        setUserInfo(body);
+        setFundsAmount('');
+        toast(
+          route === 'add'
+            ? `Added ${formatMoney(amount)} to your portfolio`
+            : `Withdrew ${formatMoney(amount)} from your portfolio`,
+        );
+      } else {
+        toast(body.message || 'Could not update funds');
+      }
+    } finally {
+      setIsUpdatingFunds(false);
+    }
+  };
+
   return (
     <div className="stocks">
       <div className="stocks-shell">
@@ -207,6 +245,46 @@ export const DashboardStocks = () => {
             </div>
           </dl>
         </header>
+
+        <form
+          className="stocks-funds"
+          onSubmit={(event) => {
+            event.preventDefault();
+            updateFunds('add');
+          }}
+        >
+          <div>
+            <p className="stocks-kicker">Cash</p>
+            <h2>Manage funds</h2>
+            <p className="stocks-ticket-copy">
+              Add or withdraw cash. Available cash is {formatMoney(cashValue)}.
+            </p>
+          </div>
+          <label className="stocks-field">
+            <span>Amount</span>
+            <input
+              type="number"
+              min="0.01"
+              step="0.01"
+              value={fundsAmount}
+              placeholder="0.00"
+              onChange={(e) => setFundsAmount(e.target.value)}
+            />
+          </label>
+          <div className="stocks-funds-actions">
+            <button className="buy-button" type="submit" disabled={isUpdatingFunds}>
+              {isUpdatingFunds ? 'Updating...' : 'Add funds'}
+            </button>
+            <button
+              className="sell-button"
+              type="button"
+              disabled={isUpdatingFunds}
+              onClick={() => updateFunds('withdraw')}
+            >
+              Withdraw funds
+            </button>
+          </div>
+        </form>
 
         <div className="stocks-grid">
           <section className="stocks-quote">
